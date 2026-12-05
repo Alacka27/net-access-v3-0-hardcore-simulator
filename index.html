@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>NET_ACCESS // v3.0 HARDCORE</title>
+<title>NET_ACCESS // v4.0 ANOMALY</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #070a12;
-    --surface: #0f1624;
-    --surface-alt: #182235;
-    --border: #2a374e;
-    --border-strong: #3f5170;
+    --bg: #070b14;
+    --surface: #0f172a;
+    --surface-alt: #1e293b;
+    --border: #283548;
+    --border-strong: #3d4f6b;
     --text: #e2e8f0;
     --text-muted: #7c8ea8;
     --primary: #22c55e;
@@ -21,13 +21,12 @@
     --primary-soft: rgba(34, 197, 94, 0.14);
     --cyan: #38bdf8;
     --cyan-soft: rgba(56, 189, 248, 0.14);
-    --green: #22c55e;
-    --green-soft: rgba(34, 197, 94, 0.16);
-    --orange: #f59e0b;
-    --orange-soft: rgba(245, 158, 11, 0.16);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.16);
     --red: #ef4444;
     --red-soft: rgba(239, 68, 68, 0.16);
-    --shadow: 0 14px 34px -6px rgba(0, 0, 0, 0.75);
+    --magenta: #e879f9;
+    --shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.8);
     --radius: 14px;
   }
 
@@ -44,6 +43,10 @@
     height: 100%;
     font-family: "JetBrains Mono", Consolas, Monaco, monospace;
     background: var(--bg);
+    background-image:
+      linear-gradient(rgba(34, 197, 94, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.025) 1px, transparent 1px);
+    background-size: 24px 24px;
     color: var(--text);
     display: flex;
     flex-direction: column;
@@ -55,7 +58,7 @@
 
   .app {
     width: 100%;
-    max-width: 800px;
+    max-width: 820px;
     height: 100%;
     max-height: 620px;
     display: flex;
@@ -63,7 +66,7 @@
     gap: 8px;
   }
 
-  /* Topbar & Strict Sequential Level Navigation */
+  /* Header & Navigation */
   .topbar {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -97,9 +100,9 @@
     font-size: 10px;
     padding: 1px 6px;
     border-radius: 4px;
-    background: var(--red-soft);
-    border: 1px solid rgba(239, 68, 68, 0.45);
-    color: var(--red);
+    background: var(--cyan-soft);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: var(--cyan);
   }
 
   .brand-dot {
@@ -142,24 +145,23 @@
   }
 
   .btn-skip {
-    background: var(--orange-soft);
+    background: var(--amber-soft);
     border: 1px solid rgba(245, 158, 11, 0.55);
-    color: var(--orange);
+    color: var(--amber);
   }
 
   .btn-skip:hover:not(:disabled) {
-    background: var(--orange);
+    background: var(--amber);
     color: #000;
-    border-color: var(--orange);
+    border-color: var(--amber);
     box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
   }
 
   .btn-skip:disabled {
-    background: #0b101b;
-    border-color: #1c2536;
-    color: #3a4861;
+    background: #0a0f1c;
+    border-color: #192234;
+    color: #37455e;
     cursor: not-allowed;
-    box-shadow: none;
   }
 
   .level-nav {
@@ -190,9 +192,9 @@
   }
 
   .lvl-pill.locked {
-    background: #0b101b;
-    border-color: #1c2536;
-    color: #3a4861;
+    background: #0a0f1c;
+    border-color: #192234;
+    color: #37455e;
     cursor: not-allowed;
   }
 
@@ -204,9 +206,9 @@
   }
 
   .lvl-pill.solved {
-    background: var(--green-soft);
+    background: var(--primary-soft);
     border-color: rgba(34, 197, 94, 0.5);
-    color: var(--green);
+    color: var(--primary);
   }
 
   .lvl-pill.active.solved {
@@ -215,7 +217,7 @@
     color: #000;
   }
 
-  /* Main Stage Card */
+  /* Main Stage */
   .stage-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -231,6 +233,20 @@
     position: relative;
     overflow: hidden;
     transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .stage-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(0, 0, 0, 0.14) 4px
+    );
+    pointer-events: none;
+    z-index: 2;
   }
 
   .stage-card.flash-err {
@@ -260,11 +276,12 @@
   .stage-num {
     font-size: 11px;
     font-weight: 800;
-    color: var(--text-muted);
+    color: var(--cyan);
     background: var(--surface-alt);
     padding: 3px 10px;
     border-radius: 99px;
     border: 1px solid var(--border);
+    letter-spacing: 0.04em;
   }
 
   .stage-status {
@@ -276,8 +293,8 @@
   }
 
   .stage-status.ok {
-    background: var(--green);
-    box-shadow: 0 0 10px var(--green);
+    background: var(--primary);
+    box-shadow: 0 0 10px var(--primary);
   }
 
   .stage-body {
@@ -288,16 +305,18 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding-top: 16px;
+    padding-top: 18px;
+    position: relative;
+    z-index: 3;
   }
 
-  /* Shared Buttons & Numpad */
+  /* Shared UI & Numpad */
   .btn-primary {
     background: var(--primary);
     color: #000;
     border: none;
     border-radius: 8px;
-    padding: 8px 18px;
+    padding: 8px 16px;
     font-size: 12px;
     font-family: inherit;
     font-weight: 800;
@@ -336,11 +355,11 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 5px;
     width: 100%;
-    max-width: 260px;
+    max-width: 245px;
   }
 
   .np-key {
-    height: 36px;
+    height: 35px;
     border-radius: 8px;
     border: 1px solid var(--border-strong);
     background: var(--surface-alt);
@@ -393,294 +412,214 @@
     border-color: var(--primary);
   }
 
-  /* Level 1: 5-Digit Wordle PIN + Bottom Numpad */
-  .w-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    width: 100%;
-    max-width: 310px;
-    height: 100%;
-    max-height: 430px;
-  }
-
-  .w-history {
-    width: 100%;
-    flex: 1;
-    min-height: 85px;
-    max-height: 185px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 7px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-  }
-
-  .w-row {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 5px;
-    flex-shrink: 0;
-  }
-
-  .w-cell {
-    height: 34px;
+  .badge-pill {
+    padding: 4px 10px;
     border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    font-weight: 800;
+    background: var(--surface-alt);
     border: 1px solid var(--border);
-    background: var(--surface-alt);
-  }
-
-  .w-cell.green { background: var(--green); border-color: var(--green); color: #000; }
-  .w-cell.orange { background: var(--orange); border-color: var(--orange); color: #000; }
-  .w-cell.red { background: var(--red); border-color: var(--red); color: #fff; }
-
-  .w-slots {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
-    width: 100%;
-    max-width: 280px;
-  }
-
-  .w-slot {
-    height: 42px;
-    border-radius: 8px;
-    border: 2px solid var(--border-strong);
-    background: var(--bg);
-    color: var(--primary);
-    font-size: 20px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .w-slot.filled {
-    border-color: var(--primary);
-    box-shadow: inset 0 0 10px rgba(34, 197, 94, 0.15);
-  }
-
-  /* Level 2: 5x5 Lights Out */
-  .l2-grid { display: grid; grid-template-columns: repeat(5, 48px); gap: 6px; }
-  .l2-tile {
-    width: 48px; height: 48px; border-radius: 9px; border: 2px solid var(--border-strong);
-    background: var(--surface-alt); cursor: pointer; transition: all 0.15s;
-  }
-  .l2-tile.on { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 12px rgba(34, 197, 94, 0.5); }
-
-  /* Level 3: 4 Coupled Rings */
-  .l3-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-  .l3-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-
-  /* Level 4: 4x4 Coupled Vector Arrows */
-  .l4-grid { display: grid; grid-template-columns: repeat(4, 56px); gap: 7px; }
-  .l4-cell {
-    width: 56px; height: 56px; border-radius: 10px; border: 2px solid var(--border-strong);
-    background: var(--surface-alt); display: flex; align-items: center; justify-content: center;
-    font-size: 22px; font-weight: 800; cursor: pointer; transition: all 0.16s; color: var(--text);
-  }
-  .l4-cell.aligned { border-color: var(--green); background: var(--green-soft); color: var(--green); }
-
-  /* Level 5: 4x4 Sliding 15-Puzzle */
-  .l5-grid { display: grid; grid-template-columns: repeat(4, 56px); gap: 6px; background: var(--bg); padding: 8px; border-radius: 12px; border: 1px solid var(--border); }
-  .l5-tile {
-    width: 56px; height: 56px; border-radius: 9px; background: var(--surface-alt); border: 1px solid var(--border-strong);
-    font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: transform 0.1s; color: var(--text); font-family: inherit;
-  }
-  .l5-tile.empty { background: transparent; border: none; cursor: default; }
-  .l5-tile.correct { color: var(--green); border-color: var(--green); background: var(--green-soft); }
-
-  /* Level 6: 5-Pulse Syncopated Rhythm */
-  .l6-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-  .l6-lamp {
-    width: 88px; height: 88px; border-radius: 50%; background: var(--surface-alt);
-    border: 4px solid var(--border-strong); transition: all 0.08s;
-  }
-  .l6-lamp.lit { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 28px var(--primary); transform: scale(1.06); }
-  .l6-dots { display: flex; gap: 10px; }
-  .l6-dot { width: 13px; height: 13px; border-radius: 50%; background: var(--border-strong); }
-  .l6-dot.done { background: var(--green); box-shadow: 0 0 8px var(--green); }
-
-  /* Level 7: 6x6 Laser Mirrors */
-  .l7-wrap { display: flex; align-items: center; gap: 8px; }
-  .l7-side { display: flex; flex-direction: column; gap: 4px; }
-  .l7-port {
-    width: 30px; height: 42px; border-radius: 6px; display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 10px; border: 2px solid var(--border); background: var(--surface-alt); color: var(--text-muted);
-  }
-  .l7-port.src { background: var(--primary); border-color: var(--primary); color: #000; }
-  .l7-port.rcv.hit { background: var(--green); border-color: var(--green); color: #000; box-shadow: 0 0 10px var(--green); }
-
-  /* Level 8: 8-Module Dual Bus Load Balancer */
-  .l8-wrap { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 480px; }
-  .l8-buses { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .l8-bus {
-    background: var(--surface-alt); border: 2px solid var(--border); border-radius: 12px;
-    padding: 12px; min-height: 150px; display: flex; flex-direction: column; align-items: center; gap: 10px;
-  }
-  .l8-sum { font-size: 24px; font-weight: 800; color: var(--primary); }
-  .l8-items { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
-  .l8-chip {
-    padding: 7px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-strong);
-    font-weight: 800; font-size: 14px; cursor: pointer; color: var(--text); font-family: inherit;
-  }
-  .l8-chip:hover { border-color: var(--primary); color: var(--primary); }
-
-  /* Level 9: 6-Packet LIFO Stack Sorting */
-  .l9-wrap { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 500px; align-items: center; }
-  .l9-lanes { display: grid; grid-template-columns: 1fr 100px 1fr; gap: 10px; width: 100%; align-items: end; }
-  .l9-box {
-    background: var(--surface-alt); border: 2px solid var(--border); border-radius: 10px; padding: 8px;
-    min-height: 175px; display: flex; flex-direction: column-reverse; gap: 4px; align-items: center;
-  }
-  .l9-item {
-    width: 60px; height: 22px; border-radius: 5px; background: var(--primary); color: #000;
-    font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center;
-  }
-  .l9-target { display: flex; gap: 5px; align-items: center; }
-  .l9-tchip {
-    padding: 3px 9px; border-radius: 6px; background: var(--green-soft); color: var(--green);
-    font-weight: 800; font-size: 12px; border: 1px solid rgba(34, 197, 94, 0.45);
-  }
-
-  /* Level 10: 5-Layer XOR Sprite Overlay */
-  .l10-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-  .l10-top { display: flex; gap: 24px; align-items: center; }
-  .l10-mini { display: grid; grid-template-columns: repeat(5, 14px); gap: 2px; padding: 5px; background: var(--surface-alt); border-radius: 8px; border: 1px solid var(--border); }
-  .l10-px { width: 14px; height: 14px; border-radius: 3px; background: var(--border); }
-  .l10-px.on { background: var(--primary); box-shadow: 0 0 6px var(--primary); }
-  .l10-px.target-on { background: var(--green); box-shadow: 0 0 6px var(--green); }
-  .l10-layers { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-  .l10-layer-btn {
-    padding: 6px; border-radius: 9px; border: 2px solid var(--border); background: var(--surface-alt);
-    cursor: pointer; transition: all 0.14s;
-  }
-  .l10-layer-btn.active { border-color: var(--primary); background: var(--primary-soft); }
-
-  /* Level 11: 5-Bit DAC Voltage Adder */
-  .l11-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; max-width: 440px; }
-  .l11-meter {
-    display: flex; gap: 20px; background: var(--surface-alt); padding: 14px 24px; border-radius: 12px;
-    border: 1px solid var(--border); width: 100%; justify-content: space-around;
-  }
-  .l11-val { font-size: 26px; font-weight: 800; }
-  .l11-switches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: 100%; }
-  .l11-sw {
-    padding: 14px 4px; border-radius: 10px; border: 2px solid var(--border); background: var(--surface-alt);
-    font-weight: 800; font-size: 13px; cursor: pointer; text-align: center; color: var(--text); font-family: inherit;
-  }
-  .l11-sw.on { background: var(--primary); border-color: var(--primary); color: #000; box-shadow: 0 0 10px var(--primary); }
-
-  /* Level 12: 5x5 Knight's Tour (Goal 18) */
-  .l12-grid { display: grid; grid-template-columns: repeat(5, 48px); gap: 6px; }
-  .l12-cell {
-    width: 48px; height: 48px; border-radius: 9px; border: 2px solid var(--border);
-    background: var(--surface-alt); font-weight: 800; font-size: 12px; display: flex;
-    align-items: center; justify-content: center; cursor: pointer; transition: all 0.14s; color: var(--text); font-family: inherit;
-  }
-  .l12-cell.visited { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.45); color: var(--green); }
-  .l12-cell.current { background: var(--primary); border-color: var(--primary); color: #000; box-shadow: 0 0 10px var(--primary); }
-  .l12-cell.valid { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
-
-  /* Level 13: 7x7 Radar Triangulation */
-  .l13-grid { display: grid; grid-template-columns: repeat(7, 38px); gap: 4px; }
-  .l13-cell {
-    width: 38px; height: 38px; border-radius: 7px; border: 1px solid var(--border);
-    background: var(--surface-alt); font-weight: 800; font-size: 13px; display: flex;
-    align-items: center; justify-content: center; cursor: pointer; color: var(--text); font-family: inherit;
-  }
-  .l13-cell.beacon { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); cursor: default; }
-  .l13-cell.miss { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.45); color: var(--red); }
-  .l13-cell.found { background: var(--green); border-color: var(--green); color: #000; box-shadow: 0 0 10px var(--green); }
-
-  /* Level 14: 3x3 Magic Sum Matrix + Numpad */
-  .l14-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 22px;
-    width: 100%;
-    flex-wrap: wrap;
-  }
-  .l14-matrix {
-    display: grid;
-    grid-template-columns: repeat(4, 46px);
-    gap: 6px;
-    align-items: center;
-  }
-  .l14-cell {
-    width: 46px; height: 46px; border-radius: 9px; border: 2px solid var(--border-strong);
-    background: var(--bg); color: var(--text); font-size: 18px; font-weight: 800;
-    display: flex; align-items: center; justify-content: center; cursor: pointer; font-family: inherit;
-  }
-  .l14-cell.selected {
-    border-color: var(--cyan);
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
-    color: var(--cyan);
-  }
-  .l14-cell.fixed {
-    background: var(--surface-alt);
-    border-color: var(--border);
+    font-size: 11px;
+    font-weight: 700;
     color: var(--text-muted);
-    cursor: default;
   }
-  .l14-target {
-    width: 46px; height: 46px; border-radius: 9px; border: 1px solid var(--border);
-    background: var(--surface-alt); color: var(--orange); font-size: 14px; font-weight: 800;
+
+  /* Level 1: Self-Referential Key */
+  .l1-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; max-width: 340px; }
+  .l1-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; }
+  .l1-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .l1-idx { font-size: 10px; color: var(--cyan); font-weight: 800; }
+  .l1-slot {
+    width: 100%; height: 44px; border-radius: 8px; border: 2px solid var(--border-strong);
+    background: var(--bg); color: var(--text); font-size: 20px; font-weight: 800;
     display: flex; align-items: center; justify-content: center;
   }
-  .l14-target.ok {
-    border-color: var(--green);
-    background: var(--green-soft);
-    color: var(--green);
+  .l1-slot.active { border-color: var(--cyan); color: var(--cyan); }
+  .l1-slot.ok { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  .l1-slot.bad { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+  .l1-actual { font-size: 11px; font-weight: 800; color: var(--text-muted); height: 14px; }
+
+  /* Level 2: 3D Shadow Tomography */
+  .l2-wrap { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; }
+  .l2-panel { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .l2-label { font-size: 10px; font-weight: 800; color: var(--text-muted); letter-spacing: 0.08em; }
+  .l2-grid { display: grid; grid-template-columns: repeat(3, 44px); gap: 5px; }
+  .l2-cell {
+    width: 44px; height: 44px; border-radius: 8px; border: 2px solid var(--border-strong);
+    background: var(--surface-alt); cursor: pointer; transition: all 0.14s;
+  }
+  .l2-cell.on { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 12px rgba(34, 197, 94, 0.5); }
+  .l2-proj { display: grid; grid-template-columns: repeat(3, 30px); gap: 4px; padding: 6px; background: var(--bg); border-radius: 8px; border: 1px solid var(--border); }
+  .l2-px { width: 30px; height: 30px; border-radius: 5px; background: var(--surface-alt); border: 1px solid var(--border); transition: all 0.15s; }
+  .l2-px.target { border-color: var(--amber); background: var(--amber-soft); }
+  .l2-px.cast { background: var(--cyan-soft); border-color: var(--cyan); }
+  .l2-px.match { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 8px var(--primary); }
+  .l2-px.over { background: var(--red); border-color: var(--red); }
+
+  /* Level 3: Maxwell's Demon */
+  .l3-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .l3-bar { display: flex; gap: 14px; align-items: center; }
+
+  /* Level 4: Causal Paradox Time-Loop */
+  .l4-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .l4-nodes { display: flex; align-items: center; gap: 8px; }
+  .l4-node {
+    width: 62px; height: 68px; border-radius: 10px; border: 2px solid var(--border-strong);
+    background: var(--surface-alt); display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 3px; cursor: pointer; font-family: inherit; transition: all 0.15s;
+  }
+  .l4-node.on { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 12px rgba(34, 197, 94, 0.35); }
+  .l4-nbit { font-size: 22px; font-weight: 800; color: var(--text); }
+  .l4-node.on .l4-nbit { color: var(--primary); }
+  .l4-ngate { font-size: 9px; font-weight: 800; color: var(--cyan); }
+  .l4-arrow { color: var(--text-muted); font-size: 14px; font-weight: 800; }
+  .l4-timeline { display: flex; gap: 6px; }
+  .l4-tick {
+    padding: 5px 9px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--bg); font-size: 11px; font-weight: 800; color: var(--text-muted);
+  }
+  .l4-tick.stable { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+  .l4-tick.drift { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+
+  /* Level 5: Shifting Radix Lock */
+  .l5-wrap { display: flex; flex-direction: column; align-items: center; gap: 9px; width: 100%; max-width: 340px; }
+  .l5-hud { display: flex; gap: 10px; align-items: center; justify-content: center; width: 100%; }
+  .l5-box {
+    padding: 6px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; min-width: 86px;
+  }
+  .l5-lbl { font-size: 9px; color: var(--text-muted); font-weight: 800; }
+  .l5-val { font-size: 18px; font-weight: 800; }
+  .l5-seq { display: flex; gap: 6px; }
+  .l5-digit {
+    width: 44px; height: 44px; border-radius: 8px; border: 2px solid var(--border-strong);
+    background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .l5-digit.active { border-color: var(--amber); box-shadow: 0 0 10px rgba(245, 158, 11, 0.35); }
+  .l5-dnum { font-size: 17px; font-weight: 800; color: var(--text); }
+  .l5-dbase { font-size: 9px; font-weight: 800; color: var(--amber); }
+
+  /* Level 6: Anti-Phase Wave Cancellation */
+  .l6-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; max-width: 480px; }
+  .l6-sliders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+  .l6-ctrl {
+    background: var(--surface-alt); border: 1px solid var(--border); border-radius: 9px;
+    padding: 8px; display: flex; flex-direction: column; gap: 5px; align-items: center;
+  }
+  .l6-ctrl input[type=range] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+  /* Level 7: Inverse Cellular Automaton */
+  .l7-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .l7-row-wrap { display: flex; align-items: center; gap: 10px; }
+  .l7-tlabel { width: 34px; font-size: 11px; font-weight: 800; color: var(--text-muted); text-align: right; }
+  .l7-cells { display: grid; grid-template-columns: repeat(7, 36px); gap: 5px; }
+  .l7-cell {
+    width: 36px; height: 36px; border-radius: 7px; border: 2px solid var(--border-strong);
+    background: var(--surface-alt); transition: all 0.14s;
+  }
+  .l7-cell.seed { cursor: pointer; border-color: var(--cyan); }
+  .l7-cell.on { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 10px rgba(34, 197, 94, 0.45); }
+  .l7-cell.target-on { background: var(--amber); border-color: var(--amber); box-shadow: 0 0 10px rgba(245, 158, 11, 0.45); }
+
+  /* Level 8: Artin Braid Group */
+  .l8-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .l8-swaps { display: flex; gap: 10px; }
+
+  /* Level 9: Gravity Lensing */
+  .l9-wrap { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .l9-panel { display: flex; flex-direction: column; gap: 8px; width: 185px; }
+  .l9-box {
+    background: var(--surface-alt); border: 1px solid var(--border); border-radius: 9px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .l9-box input[type=range] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+
+  /* Level 10: Quantum Entanglement */
+  .l10-grid { display: grid; grid-template-columns: repeat(4, 54px); gap: 7px; }
+  .l10-q {
+    width: 54px; height: 54px; border-radius: 10px; border: 2px solid var(--border-strong);
+    background: var(--surface-alt); font-size: 16px; font-weight: 800; color: var(--red);
+    cursor: pointer; font-family: inherit; transition: all 0.14s;
+  }
+  .l10-q.up { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); box-shadow: 0 0 10px rgba(34, 197, 94, 0.35); }
+  .l10-q.flash { border-color: var(--cyan); box-shadow: 0 0 14px var(--cyan); }
+
+  /* Level 11: Subtractive CMY Filtration */
+  .l11-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; max-width: 480px; }
+  .l11-sensors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; }
+  .l11-node {
+    background: var(--surface-alt); border: 2px solid var(--border); border-radius: 12px;
+    padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .l11-node.ok { border-color: var(--primary); box-shadow: 0 0 12px rgba(34, 197, 94, 0.3); }
+  .l11-swatches { display: flex; gap: 10px; align-items: center; }
+  .l11-swatch { width: 34px; height: 34px; border-radius: 8px; border: 2px solid rgba(255,255,255,0.25); }
+  .l11-filters { display: flex; gap: 6px; }
+  .l11-fbtn {
+    width: 28px; height: 28px; border-radius: 6px; border: 2px solid var(--border-strong);
+    background: var(--bg); font-size: 11px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .l11-fbtn.c.on { background: #06b6d4; color: #000; border-color: #06b6d4; }
+  .l11-fbtn.m.on { background: #e879f9; color: #000; border-color: #e879f9; }
+  .l11-fbtn.y.on { background: #facc15; color: #000; border-color: #facc15; }
+
+  /* Level 12: Phantom Carry Processor */
+  .l12-wrap { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; }
+  .l12-alu { display: flex; flex-direction: column; gap: 7px; min-width: 210px; }
+  .l12-step {
+    padding: 7px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 800;
+  }
+  .l12-step.final { border-color: var(--cyan); background: var(--cyan-soft); color: var(--cyan); }
+  .l12-disp {
+    height: 40px; border-radius: 8px; border: 2px solid var(--primary); background: var(--bg);
+    color: var(--primary); font-size: 20px; font-weight: 800; display: flex; align-items: center;
+    justify-content: center; letter-spacing: 0.14em;
   }
 
-  /* Level 15: 3-Phase Omega Core Boss */
-  .l15-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 420px; }
-  .l15-steps { display: flex; gap: 8px; }
-  .l15-step { width: 36px; height: 6px; border-radius: 99px; background: var(--border); }
-  .l15-step.done { background: var(--green); box-shadow: 0 0 6px var(--green); }
-  .l15-step.active { background: var(--primary); box-shadow: 0 0 6px var(--primary); }
-  .l15-track {
-    width: 100%; height: 34px; background: var(--surface-alt); border: 2px solid var(--border);
-    border-radius: 10px; position: relative; overflow: hidden;
+  /* Level 13: Non-Euclidean Torus Grid */
+  .l13-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .l13-main { display: flex; align-items: center; gap: 14px; }
+  .l13-row-controls { display: flex; flex-direction: column; gap: 6px; }
+  .l13-rbtn {
+    height: 46px; width: 32px; border-radius: 7px; border: 1px solid var(--border-strong);
+    background: var(--surface-alt); color: var(--cyan); font-weight: 800; cursor: pointer; font-family: inherit;
   }
-  .l15-zone { position: absolute; top: 0; bottom: 0; background: var(--green-soft); border-left: 2px solid var(--green); border-right: 2px solid var(--green); }
-  .l15-cursor { position: absolute; top: 2px; bottom: 2px; width: 7px; border-radius: 4px; background: var(--primary); box-shadow: 0 0 8px var(--primary); }
-  .l15-sym-grid { display: grid; grid-template-columns: repeat(4, 46px); gap: 6px; }
-  .l15-scell {
-    width: 46px; height: 46px; border-radius: 9px; border: 2px solid var(--border);
-    background: var(--surface-alt); cursor: pointer;
+  .l13-rbtn:hover { border-color: var(--primary); color: var(--primary); }
+  .l13-grid { display: grid; grid-template-columns: repeat(4, 46px); gap: 6px; }
+  .l13-cell {
+    width: 46px; height: 46px; border-radius: 8px; border: 2px solid var(--border);
+    background: var(--surface-alt); font-size: 18px; font-weight: 800; display: flex;
+    align-items: center; justify-content: center; color: var(--text);
   }
-  .l15-scell.on { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 10px var(--primary); }
+  .l13-cell.mid { border-color: rgba(56, 189, 248, 0.45); }
+  .l13-cell.ok { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  .l13-mini { display: grid; grid-template-columns: repeat(4, 18px); gap: 2px; padding: 5px; background: var(--bg); border-radius: 8px; border: 1px solid var(--border); }
+  .l13-mcell { width: 18px; height: 18px; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; color: var(--text-muted); }
 
-  .l15-dec-display {
-    height: 40px;
-    min-width: 110px;
-    padding: 0 14px;
-    border-radius: 8px;
-    border: 2px solid var(--primary);
-    background: var(--bg);
-    color: var(--primary);
-    font-size: 20px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    letter-spacing: 0.15em;
+  /* Level 14: Unimodular Determinant Lock */
+  .l14-wrap { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; }
+  .l14-left { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .l14-mat { display: grid; grid-template-columns: repeat(3, 52px); gap: 6px; padding: 10px; background: var(--bg); border-radius: 10px; border: 1px solid var(--border); }
+  .l14-cell {
+    width: 52px; height: 52px; border-radius: 8px; border: 2px solid var(--border);
+    background: var(--surface-alt); font-size: 18px; font-weight: 800; color: var(--text-muted);
+    display: flex; align-items: center; justify-content: center; font-family: inherit;
   }
+  .l14-cell.edit { background: var(--bg); border-color: var(--border-strong); color: var(--text); cursor: pointer; }
+  .l14-cell.edit.sel { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 12px rgba(56, 189, 248, 0.45); }
+  .l14-det {
+    padding: 6px 14px; border-radius: 8px; background: var(--surface-alt); border: 1px solid var(--border);
+    font-size: 14px; font-weight: 800; color: var(--amber);
+  }
+  .l14-det.ok { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+
+  /* Level 15: Strange Attractor Stabilization */
+  .l15-wrap { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; }
+  .l15-controls { display: flex; flex-direction: column; gap: 10px; width: 190px; }
+  .l15-box {
+    background: var(--surface-alt); border: 1px solid var(--border); border-radius: 9px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 5px;
+  }
+  .l15-box input[type=range] { width: 100%; accent-color: var(--primary); cursor: pointer; }
 
   .win-banner {
     text-align: center;
@@ -690,9 +629,9 @@
     gap: 14px;
   }
   .win-badge {
-    width: 64px; height: 64px; border-radius: 50%; background: var(--green-soft);
-    color: var(--green); font-size: 32px; display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 20px var(--green);
+    width: 64px; height: 64px; border-radius: 50%; background: var(--primary-soft);
+    color: var(--primary); font-size: 32px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 22px var(--primary);
   }
 </style>
 </head>
@@ -703,8 +642,8 @@
     <div class="topbar-row">
       <div class="brand">
         <span class="brand-dot"></span>
-        <span>NET_ACCESS // v3.0</span>
-        <span class="brand-tag">HARDCORE</span>
+        <span>NET_ACCESS // v4.0</span>
+        <span class="brand-tag">ANOMALY</span>
       </div>
       <div class="controls">
         <button class="btn-icon btn-skip" id="btnSkip">SKIP [1/1]</button>
@@ -716,7 +655,7 @@
 
   <div class="stage-card" id="stageCard">
     <div class="stage-header">
-      <span class="stage-num" id="stageNum">01 / 15</span>
+      <span class="stage-num" id="stageNum">01 // SELF_REF_KEY</span>
       <span class="stage-status" id="stageStatus"></span>
     </div>
     <div class="stage-body" id="stageBody"></div>
@@ -725,10 +664,28 @@
 
 <script>
 (() => {
+  const LEVEL_NAMES = [
+    '01 // SELF_REF_KEY',
+    '02 // SHADOW_TOMOGRAPHY',
+    '03 // MAXWELL_DEMON',
+    '04 // CAUSAL_PARADOX',
+    '05 // BASE_DRIFT',
+    '06 // ANTI_PHASE',
+    '07 // CELL_SEED',
+    '08 // BRAID_ARTIN',
+    '09 // GRAVITY_SLING',
+    '10 // QUANTUM_ENTANGLE',
+    '11 // SUBTRACT_CMY',
+    '12 // PHANTOM_CARRY',
+    '13 // NON_EUCLID_TORUS',
+    '14 // UNIMODULAR_DET',
+    '15 // ATTRACTOR_LOCK'
+  ];
+
   const TOTAL_LEVELS = 15;
   let currentLevel = 0;
-  let maxUnlocked = 0; // Strict sequential lock: cannot skip ahead
-  let skipTokens = 15; // One-time level bypass token
+  let maxUnlocked = 0;
+  let skipTokens = 1;
   let solved = new Array(TOTAL_LEVELS).fill(false);
   let activeCleanup = null;
   let activeKeyHandler = null;
@@ -760,7 +717,7 @@
   }
 
   function flashError() {
-    beep(165, 0.14, 'sawtooth', 0.06);
+    beep(160, 0.14, 'sawtooth', 0.06);
     stageCard.classList.remove('flash-err');
     void stageCard.offsetWidth;
     stageCard.classList.add('flash-err');
@@ -781,7 +738,7 @@
   }
 
   /**
-   * Reusable On-Screen Numpad + Physical Keyboard Binder
+   * Unified On-Screen Numpad + Physical Keyboard Mapper
    */
   function createNumpad({ onDigit, onClear, onBackspace, onEnter }) {
     const pad = document.createElement('div');
@@ -868,10 +825,6 @@
       };
       levelNav.appendChild(btn);
     }
-    updateSkipButton();
-  }
-
-  function updateSkipButton() {
     btnSkip.textContent = `SKIP [${skipTokens}/1]`;
     btnSkip.disabled = skipTokens <= 0 || solved[currentLevel];
   }
@@ -900,11 +853,11 @@
   function showVictory() {
     if (activeCleanup) { activeCleanup(); activeCleanup = null; }
     setKeyHandler(null);
-    stageNum.textContent = '15 / 15';
+    stageNum.textContent = '15 / 15 // ANOMALY_RESOLVED';
     stageBody.innerHTML = `
       <div class="win-banner">
         <div class="win-badge">✓</div>
-        <h2>CORE BREACH COMPLETE</h2>
+        <h2>SYSTEM ANOMALY NEUTRALIZED</h2>
         <button class="btn-primary" id="restartAll">[REBOOT]</button>
       </div>
     `;
@@ -937,7 +890,7 @@
     if (activeCleanup) { activeCleanup(); activeCleanup = null; }
     setKeyHandler(null);
     currentLevel = idx;
-    stageNum.textContent = `${String(idx + 1).padStart(2, '0')} / ${TOTAL_LEVELS}`;
+    stageNum.textContent = LEVEL_NAMES[idx];
     stageStatus.classList.toggle('ok', solved[idx]);
     renderNav();
     stageBody.innerHTML = '';
@@ -945,1324 +898,1729 @@
   }
 
   const levels = [
-    // 1. 5-Digit Wordle PIN (Green = exact, Orange = wrong place, Red = absent) + Numpad & Keyboard
+    // =========================================================================
+    // LEVEL 1: 01 // SELF_REF_KEY (Autobiographical 5-Digit Key + Offset Rule)
+    // =========================================================================
     (root) => {
-      const LEN = 5;
-      const secret = Array.from({ length: LEN }, () => Math.floor(Math.random() * 10));
+      // Base 5-digit autobiographical number is uniquely 21200 (two 0s, one 1, two 2s, zero 3s, zero 4s).
+      // We display a randomized bias vector B[0..4] where slot[i] must equal count(i) + B[i] (or B=[0,0,0,0,0] / [1,0,0,0,0] valid transform)
+      // Specifically, base 21200 with bias [0,0,0,0,0] or shifted index labels [0..4] vs [1..5]
+      const shift = Math.random() < 0.5 ? 0 : 1; // Index labels: 0..4 or 1..5 (when 1..5, digits counted are 1..5 -> 3211000 not 5-digit, so keep digits 0..4 and randomize displayed permutation of slot indices!)
+      const perm = [0, 1, 2, 3, 4];
+      for (let i = perm.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [perm[i], perm[j]] = [perm[j], perm[i]];
+      }
+      // Valid solution: slot s must equal count of digit perm[s] in the 5-digit array!
+      // Since base solution for [0,1,2,3,4] is [2,1,2,0,0], permuting slots gives unique solution sol[s] = [2,1,2,0,0][perm[s]].
+      const baseAuto = [2, 1, 2, 0, 0];
       let buffer = [];
+      let checked = false;
 
       const wrap = document.createElement('div');
-      wrap.className = 'w-wrap';
+      wrap.className = 'l1-wrap';
 
-      const histEl = document.createElement('div');
-      histEl.className = 'w-history';
+      const grid = document.createElement('div');
+      grid.className = 'l1-grid';
 
-      const slotsRow = document.createElement('div');
-      slotsRow.className = 'w-slots';
-      const slotEls = Array.from({ length: LEN }, () => {
-        const s = document.createElement('div');
-        s.className = 'w-slot';
-        s.textContent = '_';
-        slotsRow.appendChild(s);
-        return s;
-      });
+      const slotEls = [];
+      const actualEls = [];
 
-      function updateSlots() {
-        slotEls.forEach((el, i) => {
-          const has = buffer[i] !== undefined;
-          el.textContent = has ? buffer[i] : '_';
-          el.classList.toggle('filled', has);
+      for (let s = 0; s < 5; s++) {
+        const col = document.createElement('div');
+        col.className = 'l1-col';
+
+        const idxLbl = document.createElement('div');
+        idxLbl.className = 'l1-idx';
+        idxLbl.textContent = `CNT[${perm[s]}]`;
+
+        const slot = document.createElement('div');
+        slot.className = 'l1-slot';
+        slot.textContent = '_';
+
+        const act = document.createElement('div');
+        act.className = 'l1-actual';
+        act.textContent = '';
+
+        col.append(idxLbl, slot, act);
+        grid.appendChild(col);
+        slotEls.push(slot);
+        actualEls.push(act);
+      }
+
+      function renderSlots(showCheck = false) {
+        const counts = [0, 0, 0, 0, 0];
+        if (buffer.length === 5) {
+          buffer.forEach(d => { if (d >= 0 && d <= 4) counts[d]++; });
+        }
+        slotEls.forEach((el, s) => {
+          const has = buffer[s] !== undefined;
+          el.textContent = has ? buffer[s] : '_';
+          el.className = 'l1-slot' + (s === buffer.length && !showCheck ? ' active' : '');
+          if (showCheck) {
+            const targetDigit = perm[s];
+            const actualCount = buffer.filter(x => x === targetDigit).length;
+            const match = buffer[s] === actualCount;
+            el.classList.add(match ? 'ok' : 'bad');
+            actualEls[s].textContent = `=${actualCount}`;
+            actualEls[s].style.color = match ? '#22c55e' : '#ef4444';
+          } else {
+            actualEls[s].textContent = '';
+          }
         });
       }
 
-      function evaluateGuess() {
-        if (buffer.length < LEN) {
+      function verify() {
+        if (buffer.length < 5) {
           flashError();
           return;
         }
-        const guess = [...buffer];
-        const res = new Array(LEN).fill('red');
-        const secretUsed = new Array(LEN).fill(false);
-        const guessUsed = new Array(LEN).fill(false);
-
-        for (let i = 0; i < LEN; i++) {
-          if (guess[i] === secret[i]) {
-            res[i] = 'green';
-            secretUsed[i] = true;
-            guessUsed[i] = true;
-          }
-        }
-        for (let i = 0; i < LEN; i++) {
-          if (guessUsed[i]) continue;
-          for (let j = 0; j < LEN; j++) {
-            if (!secretUsed[j] && guess[i] === secret[j]) {
-              res[i] = 'orange';
-              secretUsed[j] = true;
-              break;
-            }
-          }
-        }
-
-        const row = document.createElement('div');
-        row.className = 'w-row';
-        guess.forEach((d, i) => {
-          const cell = document.createElement('div');
-          cell.className = 'w-cell ' + res[i];
-          cell.textContent = d;
-          row.appendChild(cell);
+        renderSlots(true);
+        const ok = perm.every((targetDigit, s) => {
+          const actualCount = buffer.filter(x => x === targetDigit).length;
+          return buffer[s] === actualCount;
         });
-        histEl.appendChild(row);
-        histEl.scrollTop = histEl.scrollHeight;
-
-        buffer = [];
-        updateSlots();
-
-        if (res.every(c => c === 'green')) {
+        if (ok) {
           completeLevel();
         } else {
-          beep(240, 0.08);
+          flashError();
+          checked = true;
         }
       }
 
       const numpad = createNumpad({
         onDigit: (d) => {
-          if (buffer.length >= LEN) return;
+          if (checked) {
+            buffer = [];
+            checked = false;
+          }
+          if (buffer.length >= 5) return;
           buffer.push(d);
           beep(420 + d * 30, 0.05);
-          updateSlots();
+          renderSlots(false);
         },
         onBackspace: () => {
-          if (buffer.length > 0) {
-            buffer.pop();
-            beep(320, 0.04);
-            updateSlots();
-          }
+          if (checked) { buffer = []; checked = false; }
+          else buffer.pop();
+          beep(320, 0.04);
+          renderSlots(false);
         },
         onClear: () => {
           buffer = [];
+          checked = false;
           beep(300, 0.04);
-          updateSlots();
+          renderSlots(false);
         },
-        onEnter: evaluateGuess
+        onEnter: verify
       });
 
       setKeyHandler(numpad.handleKey);
-      wrap.append(histEl, slotsRow, numpad.element);
+      wrap.append(grid, numpad.element);
       root.appendChild(wrap);
+      renderSlots(false);
     },
 
-    // 2. 5x5 Lights Out (100% Solvable: generated by reverse toggles from solved all-true state)
+    // =========================================================================
+    // LEVEL 2: 02 // SHADOW_TOMOGRAPHY (Dual Orthogonal Shadow Projection)
+    // =========================================================================
     (root) => {
-      const SIZE = 5;
-      const grid = new Array(SIZE * SIZE).fill(true);
-      function toggle(idx) {
-        const r = Math.floor(idx / SIZE), c = idx % SIZE;
-        [[r, c], [r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].forEach(([nr, nc]) => {
-          if (nr >= 0 && nr < SIZE && nc >= 0 && nc < SIZE) {
-            grid[nr * SIZE + nc] = !grid[nr * SIZE + nc];
+      // 3x3 board where each active cell casts height-dependent or orthogonal rays:
+      // Actually, let's make a 3x3x3 voxel column height selector (0, 1, 2, 3 height per cell!)
+      // Top-down 3x3 grid shows height 0..3; Front 3x3 shows silhouette from South; Side 3x3 shows silhouette from East!
+      const targetGrid = Array.from({ length: 9 }, () => 0);
+      // Generate non-trivial valid heights 0..3
+      for (let i = 0; i < 9; i++) {
+        const r = Math.random();
+        targetGrid[i] = r < 0.35 ? 0 : r < 0.65 ? 1 : r < 0.85 ? 2 : 3;
+      }
+      if (targetGrid.every(v => v === 0)) targetGrid[4] = 2;
+
+      function getFrontShadow(g) {
+        // 3 rows (top y=2 down to 0) x 3 cols (x=0..2)
+        const out = new Array(9).fill(false);
+        for (let x = 0; x < 3; x++) {
+          const maxH = Math.max(g[x], g[3 + x], g[6 + x]);
+          for (let h = 1; h <= maxH; h++) {
+            out[(3 - h) * 3 + x] = true;
           }
+        }
+        return out;
+      }
+
+      function getSideShadow(g) {
+        // 3 rows (top y=2 down to 0) x 3 cols (z=0..2)
+        const out = new Array(9).fill(false);
+        for (let z = 0; z < 3; z++) {
+          const maxH = Math.max(g[z * 3], g[z * 3 + 1], g[z * 3 + 2]);
+          for (let h = 1; h <= maxH; h++) {
+            out[(3 - h) * 3 + z] = true;
+          }
+        }
+        return out;
+      }
+
+      const tgtFront = getFrontShadow(targetGrid);
+      const tgtSide = getSideShadow(targetGrid);
+      const curGrid = new Array(9).fill(0);
+
+      const wrap = document.createElement('div');
+      wrap.className = 'l2-wrap';
+
+      function makeProjPanel(title) {
+        const p = document.createElement('div');
+        p.className = 'l2-panel';
+        const lbl = document.createElement('div');
+        lbl.className = 'l2-label';
+        lbl.textContent = title;
+        const g = document.createElement('div');
+        g.className = 'l2-proj';
+        const pxs = Array.from({ length: 9 }, () => {
+          const d = document.createElement('div');
+          d.className = 'l2-px';
+          g.appendChild(d);
+          return d;
         });
-      }
-      // Reverse scramble with 9 distinct clicks
-      const picks = new Set();
-      while (picks.size < 9) picks.add(Math.floor(Math.random() * 25));
-      picks.forEach(idx => toggle(idx));
-      if (grid.every(Boolean)) toggle(12);
-
-      const box = document.createElement('div');
-      box.className = 'l2-grid';
-      const tiles = grid.map((_, i) => {
-        const t = document.createElement('button');
-        t.className = 'l2-tile';
-        t.onclick = () => {
-          toggle(i);
-          beep(440, 0.05);
-          update();
-          if (grid.every(Boolean)) completeLevel();
-        };
-        box.appendChild(t);
-        return t;
-      });
-      function update() {
-        tiles.forEach((t, i) => t.classList.toggle('on', grid[i]));
-      }
-      update();
-      root.appendChild(box);
-    },
-
-    // 3. 4 Coupled Concentric Gear Rings (Reverse generated from 0,0,0,0)
-    (root) => {
-      const angles = [0, 0, 0, 0];
-      function stepRing(i, dir = 1) {
-        angles[i] = (angles[i] + dir + 8) % 8;
-        if (i === 0) angles[1] = (angles[1] + dir + 8) % 8;
-        if (i === 1) angles[2] = (angles[2] - dir + 8) % 8;
-        if (i === 2) angles[3] = (angles[3] + dir + 8) % 8;
-        if (i === 3) angles[0] = (angles[0] - dir + 8) % 8;
-      }
-      for (let k = 0; k < 10; k++) stepRing(Math.floor(Math.random() * 4), 1);
-      if (angles.every(a => a === 0)) stepRing(0, 1);
-
-      const canvas = document.createElement('canvas');
-      canvas.width = 236;
-      canvas.height = 236;
-      const ctx = canvas.getContext('2d');
-
-      function draw() {
-        ctx.clearRect(0, 0, 236, 236);
-        const cx = 118, cy = 118;
-        ctx.fillStyle = angles.every(a => a % 8 === 0) ? '#22c55e' : '#38bdf8';
-        ctx.beginPath();
-        ctx.moveTo(cx, 4);
-        ctx.lineTo(cx - 7, 16);
-        ctx.lineTo(cx + 7, 16);
-        ctx.fill();
-
-        const radii = [96, 75, 54, 33];
-        radii.forEach((r, idx) => {
-          ctx.beginPath();
-          ctx.arc(cx, cy, r, 0, Math.PI * 2);
-          ctx.strokeStyle = '#2a374e';
-          ctx.lineWidth = 11;
-          ctx.stroke();
-
-          const step = (Math.PI * 2) / 8;
-          const a = -Math.PI / 2 + (angles[idx] % 8) * step;
-          ctx.beginPath();
-          ctx.arc(cx, cy, r, a - 0.24, a + 0.24);
-          ctx.strokeStyle = (angles[idx] % 8 === 0) ? '#22c55e' : '#38bdf8';
-          ctx.lineWidth = 11;
-          ctx.stroke();
-        });
+        p.append(lbl, g);
+        return { panel: p, pxs };
       }
 
-      const btns = document.createElement('div');
-      btns.className = 'l3-btns';
-      const ringBtns = [0, 1, 2, 3].map(i => {
+      const frontView = makeProjPanel('FRONT_YZ');
+      const sideView = makeProjPanel('SIDE_XZ');
+
+      const topPanel = document.createElement('div');
+      topPanel.className = 'l2-panel';
+      const topLbl = document.createElement('div');
+      topLbl.className = 'l2-label';
+      topLbl.textContent = 'VOXEL_Z [0..3]';
+      const topGrid = document.createElement('div');
+      topGrid.className = 'l2-grid';
+
+      const cellBtns = curGrid.map((_, i) => {
         const b = document.createElement('button');
-        b.className = 'btn-secondary';
-        b.textContent = `[0${i + 1}]`;
+        b.className = 'l2-cell';
+        b.style.fontWeight = '800';
+        b.style.fontSize = '15px';
+        b.style.fontFamily = 'inherit';
         b.onclick = () => {
-          stepRing(i, 1);
-          beep(380 + i * 55, 0.05);
-          draw();
-          if (angles.every(a => a % 8 === 0)) completeLevel();
+          curGrid[i] = (curGrid[i] + 1) % 4;
+          beep(380 + curGrid[i] * 70, 0.05);
+          update();
         };
-        btns.appendChild(b);
+        topGrid.appendChild(b);
         return b;
       });
+      topPanel.append(topLbl, topGrid);
 
-      setKeyHandler((e) => {
-        if (e.key >= '1' && e.key <= '4') {
-          const idx = parseInt(e.key, 10) - 1;
-          ringBtns[idx].classList.add('kb-active');
-          setTimeout(() => ringBtns[idx].classList.remove('kb-active'), 110);
-          ringBtns[idx].click();
-        }
-      });
-
-      const wrap = document.createElement('div');
-      wrap.className = 'l3-wrap';
-      wrap.append(canvas, btns);
-      draw();
-      root.appendChild(wrap);
-    },
-
-    // 4. 4x4 Coupled Vector Arrows (Reverse generated from all-UP state)
-    (root) => {
-      const dirs = ['↑', '→', '↓', '←'];
-      const state = new Array(16).fill(0);
-
-      function rot(idx, delta) {
-        const pair = 15 - idx;
-        state[idx] = (state[idx] + delta + 4) % 4;
-        state[pair] = (state[pair] - delta + 4) % 4;
-      }
-      for (let i = 0; i < 12; i++) rot(Math.floor(Math.random() * 16), 1);
-      if (state.every(v => v === 0)) rot(0, 1);
-
-      const grid = document.createElement('div');
-      grid.className = 'l4-grid';
-      const cells = state.map((_, i) => {
-        const c = document.createElement('button');
-        c.className = 'l4-cell';
-        c.onclick = () => {
-          rot(i, 1);
-          beep(420, 0.05);
-          update();
-          if (state.every(v => v === 0)) completeLevel();
-        };
-        grid.appendChild(c);
-        return c;
-      });
       function update() {
-        cells.forEach((c, i) => {
-          c.textContent = dirs[state[i]];
-          c.classList.toggle('aligned', state[i] === 0);
+        cellBtns.forEach((b, i) => {
+          const v = curGrid[i];
+          b.textContent = v === 0 ? '' : v;
+          b.classList.toggle('on', v > 0);
+          b.style.color = v > 0 ? '#000' : '#7c8ea8';
+          b.style.opacity = v === 0 ? '1' : String(0.55 + v * 0.15);
         });
-      }
-      update();
-      root.appendChild(grid);
-    },
 
-    // 5. 4x4 Sliding 15-Puzzle (Scrambled by 80 valid moves from solved state -> 100% Solvable)
-    (root) => {
-      let board = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0];
-      function neighbors(idx) {
-        const r = Math.floor(idx / 4), c = idx % 4, res = [];
-        if (r > 0) res.push(idx - 4);
-        if (r < 3) res.push(idx + 4);
-        if (c > 0) res.push(idx - 1);
-        if (c < 3) res.push(idx + 1);
-        return res;
-      }
-      let prevZ = -1;
-      for (let k = 0; k < 80; k++) {
-        const z = board.indexOf(0);
-        const nb = neighbors(z).filter(n => n !== prevZ);
-        const pick = nb[Math.floor(Math.random() * nb.length)];
-        prevZ = z;
-        [board[z], board[pick]] = [board[pick], board[z]];
-      }
-      if (board.every((v, i) => v === (i === 15 ? 0 : i + 1))) {
-        [board[14], board[15]] = [board[15], board[14]];
-      }
+        const cf = getFrontShadow(curGrid);
+        const cs = getSideShadow(curGrid);
 
-      const grid = document.createElement('div');
-      grid.className = 'l5-grid';
-
-      function slideAt(idx) {
-        const z = board.indexOf(0);
-        if (neighbors(z).includes(idx)) {
-          [board[z], board[idx]] = [board[idx], board[z]];
-          beep(480, 0.04);
-          render();
-          if (board.every((v, i) => v === (i === 15 ? 0 : i + 1))) completeLevel();
+        let allMatch = true;
+        for (let i = 0; i < 9; i++) {
+          frontView.pxs[i].className = 'l2-px' +
+            (cf[i] && tgtFront[i] ? ' match' : cf[i] && !tgtFront[i] ? ' over' : !cf[i] && tgtFront[i] ? ' target' : '');
+          sideView.pxs[i].className = 'l2-px' +
+            (cs[i] && tgtSide[i] ? ' match' : cs[i] && !tgtSide[i] ? ' over' : !cs[i] && tgtSide[i] ? ' target' : '');
+          if (cf[i] !== tgtFront[i] || cs[i] !== tgtSide[i]) allMatch = false;
         }
+        if (allMatch) completeLevel();
       }
 
-      function render() {
-        grid.innerHTML = '';
-        board.forEach((val, idx) => {
-          const tile = document.createElement('button');
-          tile.className = 'l5-tile' + (val === 0 ? ' empty' : '') + (val !== 0 && val === idx + 1 ? ' correct' : '');
-          tile.textContent = val === 0 ? '' : val;
-          if (val !== 0) tile.onclick = () => slideAt(idx);
-          grid.appendChild(tile);
-        });
-      }
-
-      setKeyHandler((e) => {
-        const z = board.indexOf(0);
-        const r = Math.floor(z / 4), c = z % 4;
-        if (e.key === 'ArrowUp' && r < 3) { e.preventDefault(); slideAt(z + 4); }
-        else if (e.key === 'ArrowDown' && r > 0) { e.preventDefault(); slideAt(z - 4); }
-        else if (e.key === 'ArrowLeft' && c < 3) { e.preventDefault(); slideAt(z + 1); }
-        else if (e.key === 'ArrowRight' && c > 0) { e.preventDefault(); slideAt(z - 1); }
-      });
-
-      render();
-      root.appendChild(grid);
-    },
-
-    // 6. 5-Pulse Syncopated Rhythm Decoder
-    (root) => {
-      const pattern = [0, 300, 600, 1150, 1500];
-      let userTaps = [];
-      let playing = false;
-
-      const wrap = document.createElement('div');
-      wrap.className = 'l6-wrap';
-
-      const lamp = document.createElement('div');
-      lamp.className = 'l6-lamp';
-
-      const dots = document.createElement('div');
-      dots.className = 'l6-dots';
-      const dotEls = pattern.map(() => {
-        const d = document.createElement('div');
-        d.className = 'l6-dot';
-        dots.appendChild(d);
-        return d;
-      });
-
-      const row = document.createElement('div');
-      row.style.display = 'flex';
-      row.style.gap = '10px';
-
-      const playBtn = document.createElement('button');
-      playBtn.className = 'btn-secondary';
-      playBtn.textContent = '[▶]';
-      playBtn.onclick = () => {
-        if (playing) return;
-        playing = true;
-        userTaps = [];
-        dotEls.forEach(d => d.classList.remove('done'));
-        pattern.forEach((t, idx) => {
-          setTimeout(() => {
-            lamp.classList.add('lit');
-            beep(540, 0.09);
-            setTimeout(() => lamp.classList.remove('lit'), 130);
-            if (idx === pattern.length - 1) playing = false;
-          }, t);
-        });
-      };
-
-      const tapBtn = document.createElement('button');
-      tapBtn.className = 'btn-primary';
-      tapBtn.textContent = '[TAP]';
-
-      function handleTap() {
-        if (playing) return;
-        lamp.classList.add('lit');
-        beep(540, 0.09);
-        setTimeout(() => lamp.classList.remove('lit'), 110);
-
-        const now = performance.now();
-        if (userTaps.length === 0) {
-          userTaps.push(0);
-          dotEls[0].classList.add('done');
-          tapBtn._t0 = now;
-        } else {
-          const dt = now - tapBtn._t0;
-          const idx = userTaps.length;
-          if (Math.abs(dt - pattern[idx]) < 210) {
-            userTaps.push(dt);
-            dotEls[idx].classList.add('done');
-            if (userTaps.length === pattern.length) completeLevel();
-          } else {
-            userTaps = [];
-            dotEls.forEach(d => d.classList.remove('done'));
-            flashError();
-          }
-        }
-      }
-
-      tapBtn.onclick = handleTap;
-
-      setKeyHandler((e) => {
-        if (e.code === 'Space' || e.key === 'Enter') {
-          e.preventDefault();
-          tapBtn.classList.add('kb-active');
-          setTimeout(() => tapBtn.classList.remove('kb-active'), 100);
-          handleTap();
-        } else if (e.key === 'r' || e.key === 'R') {
-          playBtn.click();
-        }
-      });
-
-      row.append(playBtn, tapBtn);
-      wrap.append(lamp, dots, row);
+      wrap.append(frontView.panel, topPanel, sideView.panel);
       root.appendChild(wrap);
-      setTimeout(() => playBtn.click(), 300);
+      update();
     },
 
-    // 7. 6x6 Optic Laser & Mirrors (Constructively generated non-intersecting path -> 100% Solvable)
+    // =========================================================================
+    // LEVEL 3: 03 // MAXWELL_DEMON (Thermal Entropy Gate Sorting)
+    // =========================================================================
     (root) => {
-      const N = 6;
-      let startRow, endRow, grid;
-
-      function generate() {
-        while (true) {
-          startRow = Math.floor(Math.random() * N);
-          const visited = Array.from({ length: N }, () => Array(N).fill(false));
-          let r = startRow, c = 0, dr = 0, dc = 1;
-
-          let ok = true;
-          const steps = [];
-          while (c < N) {
-            visited[r][c] = true;
-            steps.push({ r, c, inDr: dr, inDc: dc });
-            if (c === N - 1) {
-              endRow = r;
-              steps[steps.length - 1].outDr = 0;
-              steps[steps.length - 1].outDc = 1;
-              break;
-            }
-            const choices = [];
-            if (r + dr >= 0 && r + dr < N && c + dc >= 0 && c + dc < N && !visited[r + dr][c + dc]) {
-              choices.push([dr, dc]);
-            }
-            if (dr === 0) {
-              if (r > 0 && !visited[r - 1][c]) choices.push([-1, 0]);
-              if (r < N - 1 && !visited[r + 1][c]) choices.push([1, 0]);
-            } else {
-              if (c + 1 < N && !visited[r][c + 1]) choices.push([0, 1]);
-            }
-            if (choices.length === 0) { ok = false; break; }
-            const [ndr, ndc] = choices[Math.floor(Math.random() * choices.length)];
-            steps[steps.length - 1].outDr = ndr;
-            steps[steps.length - 1].outDc = ndc;
-            dr = ndr; dc = ndc;
-            r += dr; c += dc;
-          }
-
-          if (!ok || steps.length < 8) continue;
-
-          grid = Array.from({ length: N }, () => Array.from({ length: N }, () => ({ type: 'empty', state: 0 })));
-          let mirrorCount = 0;
-
-          steps.forEach(s => {
-            if (s.inDr === s.outDr && s.inDc === s.outDc) {
-              grid[s.r][s.c] = { type: 'path', state: 0 };
-            } else {
-              const isSlash = (s.inDc === 1 && s.outDr === -1) || (s.inDr === -1 && s.outDc === 1) ||
-                              (s.inDc === -1 && s.outDr === 1) || (s.inDr === 1 && s.outDc === -1);
-              grid[s.r][s.c] = { type: 'mirror', state: isSlash ? 0 : 1 };
-              mirrorCount++;
-            }
-          });
-
-          if (mirrorCount < 4) continue;
-
-          for (let i = 0; i < N; i++) {
-            for (let j = 0; j < N; j++) {
-              if (grid[i][j].type === 'empty') {
-                const rnd = Math.random();
-                if (rnd < 0.35) grid[i][j] = { type: 'block', state: 0 };
-                else if (rnd < 0.8) grid[i][j] = { type: 'mirror', state: Math.random() < 0.5 ? 0 : 1 };
-              }
-            }
-          }
-
-          for (let i = 0; i < N; i++) {
-            for (let j = 0; j < N; j++) {
-              if (grid[i][j].type === 'mirror' && Math.random() < 0.75) {
-                grid[i][j].state ^= 1;
-              }
-            }
-          }
-          break;
-        }
-      }
-
-      generate();
-
-      const wrap = document.createElement('div');
-      wrap.className = 'l7-wrap';
-
-      const leftSide = document.createElement('div');
-      leftSide.className = 'l7-side';
-      for (let r = 0; r < N; r++) {
-        const p = document.createElement('div');
-        p.className = 'l7-port' + (r === startRow ? ' src' : '');
-        p.textContent = r === startRow ? 'IN' : '';
-        leftSide.appendChild(p);
-      }
-
+      const W = 440, H = 230;
       const canvas = document.createElement('canvas');
-      const CELL = 44;
-      canvas.width = N * CELL;
-      canvas.height = N * CELL;
+      canvas.width = W;
+      canvas.height = H;
       canvas.style.borderRadius = '10px';
-      canvas.style.border = '2px solid #2a374e';
-      canvas.style.background = '#070a12';
+      canvas.style.border = '2px solid #283548';
+      canvas.style.background = '#070b14';
       canvas.style.cursor = 'pointer';
       const ctx = canvas.getContext('2d');
 
-      const rightSide = document.createElement('div');
-      rightSide.className = 'l7-side';
-      const rcvPorts = [];
-      for (let r = 0; r < N; r++) {
-        const p = document.createElement('div');
-        p.className = 'l7-port' + (r === endRow ? ' rcv' : '');
-        p.textContent = r === endRow ? 'OUT' : '';
-        rightSide.appendChild(p);
-        rcvPorts.push(p);
+      let gateOpen = false;
+      const particles = [];
+      // 5 hot red (should end on LEFT x < W/2), 5 cold cyan (should end on RIGHT x > W/2)
+      for (let i = 0; i < 5; i++) {
+        particles.push({
+          type: 'hot',
+          x: W * 0.65 + Math.random() * (W * 0.28),
+          y: 30 + Math.random() * (H - 60),
+          vx: (Math.random() < 0.5 ? -1 : 1) * (2.6 + Math.random() * 0.8),
+          vy: (Math.random() < 0.5 ? -1 : 1) * (2.2 + Math.random() * 0.8)
+        });
+        particles.push({
+          type: 'cold',
+          x: W * 0.08 + Math.random() * (W * 0.28),
+          y: 30 + Math.random() * (H - 60),
+          vx: (Math.random() < 0.5 ? -1 : 1) * (1.3 + Math.random() * 0.5),
+          vy: (Math.random() < 0.5 ? -1 : 1) * (1.2 + Math.random() * 0.5)
+        });
       }
 
-      function traceAndDraw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const wrap = document.createElement('div');
+      wrap.className = 'l3-wrap';
 
-        for (let r = 0; r < N; r++) {
-          for (let c = 0; c < N; c++) {
-            const x = c * CELL, y = r * CELL;
-            ctx.strokeStyle = '#182235';
-            ctx.lineWidth = 1;
-            ctx.strokeRect(x, y, CELL, CELL);
+      const bar = document.createElement('div');
+      bar.className = 'l3-bar';
+      const leftStat = document.createElement('span');
+      leftStat.className = 'badge-pill';
+      const gateBtn = document.createElement('button');
+      gateBtn.className = 'btn-secondary';
+      gateBtn.textContent = '[GATE: CLOSED]';
+      const rightStat = document.createElement('span');
+      rightStat.className = 'badge-pill';
+      bar.append(leftStat, gateBtn, rightStat);
 
-            const cell = grid[r][c];
-            if (cell.type === 'block') {
-              ctx.fillStyle = '#2a374e';
-              ctx.beginPath();
-              ctx.roundRect(x + 8, y + 8, CELL - 16, CELL - 16, 5);
-              ctx.fill();
-            } else if (cell.type === 'mirror') {
-              ctx.strokeStyle = '#38bdf8';
-              ctx.lineWidth = 3.5;
-              ctx.lineCap = 'round';
-              ctx.beginPath();
-              if (cell.state === 0) {
-                ctx.moveTo(x + 10, y + CELL - 10);
-                ctx.lineTo(x + CELL - 10, y + 10);
-              } else {
-                ctx.moveTo(x + 10, y + 10);
-                ctx.lineTo(x + CELL - 10, y + CELL - 10);
-              }
-              ctx.stroke();
-            }
-          }
+      function setGate(open) {
+        if (gateOpen !== open) {
+          gateOpen = open;
+          gateBtn.textContent = open ? '[GATE: OPEN]' : '[GATE: CLOSED]';
+          gateBtn.classList.toggle('kb-active', open);
+          beep(open ? 580 : 340, 0.04);
         }
+      }
 
-        let r = startRow, c = 0, dr = 0, dc = 1;
-        const pts = [{ x: 0, y: startRow * CELL + CELL / 2 }];
-        let hitTarget = false;
-        let guard = 0;
+      gateBtn.onmousedown = () => setGate(true);
+      gateBtn.onmouseup = () => setGate(false);
+      gateBtn.onmouseleave = () => setGate(false);
+      gateBtn.ontouchstart = (e) => { e.preventDefault(); setGate(true); };
+      gateBtn.ontouchend = (e) => { e.preventDefault(); setGate(false); };
+      canvas.onmousedown = () => setGate(true);
+      canvas.onmouseup = () => setGate(false);
 
-        while (guard++ < 60) {
-          if (r < 0 || r >= N || c < 0 || c >= N) break;
-          const cx = c * CELL + CELL / 2;
-          const cy = r * CELL + CELL / 2;
-          const cell = grid[r][c];
+      const onKeyDown = (e) => { if (e.code === 'Space') { e.preventDefault(); setGate(true); } };
+      const onKeyUp = (e) => { if (e.code === 'Space') { e.preventDefault(); setGate(false); } };
+      window.addEventListener('keydown', onKeyDown);
+      window.addEventListener('keyup', onKeyUp);
 
-          if (cell.type === 'block') {
-            pts.push({ x: cx - dc * (CELL / 2 - 7), y: cy - dr * (CELL / 2 - 7) });
-            break;
-          }
+      let raf;
+      function loop() {
+        ctx.clearRect(0, 0, W, H);
 
-          pts.push({ x: cx, y: cy });
+        // Subtle chamber tint
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.04)';
+        ctx.fillRect(0, 0, W / 2, H);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.04)';
+        ctx.fillRect(W / 2, 0, W / 2, H);
 
-          if (cell.type === 'mirror') {
-            if (cell.state === 0) {
-              const tmp = dr; dr = -dc; dc = -tmp;
-            } else {
-              const tmp = dr; dr = dc; dc = tmp;
-            }
-          }
-
-          if (c === N - 1 && dc === 1 && r === endRow) {
-            pts.push({ x: N * CELL, y: cy });
-            hitTarget = true;
-            break;
-          }
-
-          if ((r === 0 && dr === -1) || (r === N - 1 && dr === 1) || (c === 0 && dc === -1) || (c === N - 1 && dc === 1)) {
-            pts.push({ x: cx + dc * (CELL / 2), y: cy + dr * (CELL / 2) });
-            break;
-          }
-
-          r += dr; c += dc;
-        }
-
-        ctx.strokeStyle = hitTarget ? '#22c55e' : '#ef4444';
-        ctx.lineWidth = 2.5;
+        // Central wall & gate gap (y from 75 to 155)
+        const midX = W / 2;
+        const gapTop = 70, gapBot = 160;
+        ctx.strokeStyle = '#3d4f6b';
+        ctx.lineWidth = 4;
         ctx.beginPath();
-        pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        ctx.moveTo(midX, 0); ctx.lineTo(midX, gapTop);
+        ctx.moveTo(midX, gapBot); ctx.lineTo(midX, H);
         ctx.stroke();
 
-        rcvPorts[endRow].classList.toggle('hit', hitTarget);
-        if (hitTarget) completeLevel();
-      }
-
-      canvas.onclick = (e) => {
-        const rect = canvas.getBoundingClientRect();
-        const c = Math.floor((e.clientX - rect.left) / CELL);
-        const r = Math.floor((e.clientY - rect.top) / CELL);
-        if (r >= 0 && r < N && c >= 0 && c < N && grid[r][c].type === 'mirror') {
-          grid[r][c].state ^= 1;
-          beep(500, 0.05);
-          traceAndDraw();
+        if (!gateOpen) {
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(midX, gapTop);
+          ctx.lineTo(midX, gapBot);
+          ctx.stroke();
         }
-      };
 
-      wrap.append(leftSide, canvas, rightSide);
-      root.appendChild(wrap);
-      traceAndDraw();
-    },
+        let hotLeft = 0, coldRight = 0;
+        const R = 7;
 
-    // 8. 8-Module Dual Bus Load Balancer (Guaranteed Equal Partition)
-    (root) => {
-      const half = 20 + Math.floor(Math.random() * 8);
-      function split4(total) {
-        const a = 2 + Math.floor(Math.random() * 4);
-        const b = 3 + Math.floor(Math.random() * 4);
-        const c = 4 + Math.floor(Math.random() * 4);
-        const d = total - a - b - c;
-        return [a, b, c, d];
-      }
-      const g1 = split4(half);
-      const g2 = split4(half);
+        particles.forEach(p => {
+          const prevX = p.x;
+          p.x += p.vx;
+          p.y += p.vy;
 
-      const items = [...g1, ...g2].map((w, id) => ({ id, w, side: id % 2 }));
-      if (items.filter(x => x.side === 0).reduce((s, x) => s + x.w, 0) === half) {
-        items[0].side ^= 1;
-      }
+          if (p.x < R) { p.x = R; p.vx *= -1; }
+          if (p.x > W - R) { p.x = W - R; p.vx *= -1; }
+          if (p.y < R) { p.y = R; p.vy *= -1; }
+          if (p.y > H - R) { p.y = H - R; p.vy *= -1; }
 
-      const wrap = document.createElement('div');
-      wrap.className = 'l8-wrap';
-      const buses = document.createElement('div');
-      buses.className = 'l8-buses';
+          // Partition collision
+          const inGap = p.y > gapTop + R && p.y < gapBot - R;
+          if (!gateOpen || !inGap) {
+            if (prevX <= midX - R && p.x > midX - R) {
+              p.x = midX - R;
+              p.vx *= -1;
+            } else if (prevX >= midX + R && p.x < midX + R) {
+              p.x = midX + R;
+              p.vx *= -1;
+            }
+          }
 
-      function toggleItem(idx) {
-        if (!items[idx]) return;
-        items[idx].side ^= 1;
-        beep(440, 0.05);
-        render();
-      }
+          if (p.type === 'hot' && p.x < midX) hotLeft++;
+          if (p.type === 'cold' && p.x > midX) coldRight++;
 
-      function render() {
-        buses.innerHTML = '';
-        const sums = [0, 0];
-        [0, 1].forEach(side => {
-          const box = document.createElement('div');
-          box.className = 'l8-bus';
-          const list = items.filter(x => x.side === side);
-          sums[side] = list.reduce((s, x) => s + x.w, 0);
-
-          const sumEl = document.createElement('div');
-          sumEl.className = 'l8-sum';
-          sumEl.textContent = sums[side];
-
-          const chipWrap = document.createElement('div');
-          chipWrap.className = 'l8-items';
-          list.forEach(item => {
-            const chip = document.createElement('button');
-            chip.className = 'l8-chip';
-            chip.textContent = item.w;
-            chip.onclick = () => toggleItem(item.id);
-            chipWrap.appendChild(chip);
-          });
-
-          box.append(sumEl, chipWrap);
-          buses.appendChild(box);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, R, 0, Math.PI * 2);
+          ctx.fillStyle = p.type === 'hot' ? '#ef4444' : '#38bdf8';
+          ctx.fill();
         });
 
-        if (sums[0] === sums[1] && sums[0] > 0) completeLevel();
+        leftStat.textContent = `HOT_L: ${hotLeft}/5`;
+        leftStat.style.color = hotLeft === 5 ? '#22c55e' : '#ef4444';
+        rightStat.textContent = `COLD_R: ${coldRight}/5`;
+        rightStat.style.color = coldRight === 5 ? '#22c55e' : '#38bdf8';
+
+        if (hotLeft === 5 && coldRight === 5) {
+          completeLevel();
+          return;
+        }
+        raf = requestAnimationFrame(loop);
       }
 
-      setKeyHandler((e) => {
-        if (e.key >= '1' && e.key <= '8') {
-          toggleItem(parseInt(e.key, 10) - 1);
-        }
-      });
+      raf = requestAnimationFrame(loop);
+      activeCleanup = () => {
+        cancelAnimationFrame(raf);
+        window.removeEventListener('keydown', onKeyDown);
+        window.removeEventListener('keyup', onKeyUp);
+      };
 
-      wrap.appendChild(buses);
+      wrap.append(canvas, bar);
       root.appendChild(wrap);
-      render();
     },
 
-    // 9. 6-Packet LIFO Stack Sorting (100% Solvable stack-sortable permutation)
+    // =========================================================================
+    // LEVEL 4: 04 // CAUSAL_PARADOX (4-Node Closed Time-Loop Fixed Point)
+    // =========================================================================
     (root) => {
-      // Generate a guaranteed stack-sortable input for target [1,2,3,4,5,6]
-      const target = [1, 2, 3, 4, 5, 6];
-      let input = [3, 2, 1, 5, 4, 6];
-      let stack = [];
-      let output = [];
+      // Closed 4-bit feedback loop:
+      // Next state S'(A, B, C, D):
+      // A' = B ^ D
+      // B' = A ^ C
+      // C' = B == D ? 1 : 0 (XNOR)
+      // D' = A ^ B ^ C
+      // Fixed points where S' == S: let's check all 16 states!
+      // A=B^D, B=A^C, C=(B==D?1:0), D=A^B^C.
+      // Try A=1, B=0, C=0, D=1:
+      // A' = 0^1 = 1 (ok)
+      // B' = 1^0 = 1 (no)
+      // Try A=1, B=1, C=1, D=0:
+      // A' = 1^0 = 1 (ok)
+      // B' = 1^1 = 0 (no)
+      // Let's use clean rules with guaranteed non-trivial fixed points (excluding 0000):
+      // A' = (B | D) ^ 0 -> let's define rules from a chosen non-trivial target fixed point T = [1, 0, 1, 1] or random non-zero T!
+      const T = [0, 0, 0, 0];
+      while (T.every(v => v === 0)) {
+        for (let i = 0; i < 4; i++) T[i] = Math.random() < 0.5 ? 1 : 0;
+      }
+      // Construct transition F(s) = T ^ (s ^ T) shifted -> specifically:
+      // For each node i, let gate_i be XOR/XNOR of two neighbors with polarity chosen so F(T) === T!
+      const p0 = T[0] ^ (T[1] ^ T[3]);
+      const p1 = T[1] ^ (T[0] ^ T[2]);
+      const p2 = T[2] ^ (T[1] ^ T[3]);
+      const p3 = T[3] ^ (T[0] ^ T[2]);
 
-      const wrap = document.createElement('div');
-      wrap.className = 'l9-wrap';
-
-      const targetRow = document.createElement('div');
-      targetRow.className = 'l9-target';
-      target.forEach(v => {
-        const c = document.createElement('span');
-        c.className = 'l9-tchip';
-        c.textContent = v;
-        targetRow.appendChild(c);
-      });
-
-      const lanes = document.createElement('div');
-      lanes.className = 'l9-lanes';
-
-      const inBox = document.createElement('div');
-      inBox.className = 'l9-box';
-      const stBox = document.createElement('div');
-      stBox.className = 'l9-box';
-      const outBox = document.createElement('div');
-      outBox.className = 'l9-box';
-      lanes.append(inBox, stBox, outBox);
-
-      const btns = document.createElement('div');
-      btns.style.display = 'flex';
-      btns.style.gap = '10px';
-
-      function doPush() {
-        if (input.length === 0) { flashError(); return; }
-        stack.push(input.shift());
-        beep(420, 0.05);
-        render();
+      function stepLoop(s) {
+        return [
+          s[1] ^ s[3] ^ p0,
+          s[0] ^ s[2] ^ p1,
+          s[1] ^ s[3] ^ p2,
+          s[0] ^ s[2] ^ p3
+        ];
       }
 
-      function doPop() {
-        if (stack.length === 0) { flashError(); return; }
-        output.push(stack.pop());
-        beep(520, 0.05);
-        render();
-        if (output.length === target.length && output.every((v, i) => v === target[i])) {
+      // Start at a state != T
+      const init = T.map((v, i) => (i === 0 ? v ^ 1 : v));
+
+      const wrap = document.createElement('div');
+      wrap.className = 'l4-wrap';
+
+      const nodesRow = document.createElement('div');
+      nodesRow.className = 'l4-nodes';
+      const labels = ['A', 'B', 'C', 'D'];
+      const gateDescs = [
+        p0 ? 'XNOR(B,D)' : 'XOR(B,D)',
+        p1 ? 'XNOR(A,C)' : 'XOR(A,C)',
+        p2 ? 'XNOR(B,D)' : 'XOR(B,D)',
+        p3 ? 'XNOR(A,C)' : 'XOR(A,C)'
+      ];
+
+      const nodeBtns = init.map((_, i) => {
+        if (i > 0) {
+          const arr = document.createElement('span');
+          arr.className = 'l4-arrow';
+          arr.textContent = '→';
+          nodesRow.appendChild(arr);
+        }
+        const b = document.createElement('button');
+        b.className = 'l4-node';
+        b.innerHTML = `<span class="l4-nbit">0</span><span class="l4-ngate">${labels[i]}:${gateDescs[i]}</span>`;
+        b.onclick = () => {
+          init[i] ^= 1;
+          beep(420 + i * 45, 0.05);
+          update();
+        };
+        nodesRow.appendChild(b);
+        return b;
+      });
+
+      const timeline = document.createElement('div');
+      timeline.className = 'l4-timeline';
+      const tickEls = [0, 1, 2, 3].map(t => {
+        const el = document.createElement('div');
+        el.className = 'l4-tick';
+        timeline.appendChild(el);
+        return el;
+      });
+
+      function update() {
+        nodeBtns.forEach((b, i) => {
+          b.classList.toggle('on', init[i] === 1);
+          b.querySelector('.l4-nbit').textContent = init[i];
+        });
+
+        let cur = [...init];
+        let isFixedPoint = true;
+        for (let t = 0; t < 4; t++) {
+          const same = cur.every((v, idx) => v === init[idx]);
+          if (!same) isFixedPoint = false;
+          tickEls[t].textContent = `T+${t}: ${cur.join('')}`;
+          tickEls[t].className = 'l4-tick ' + (same ? 'stable' : 'drift');
+          cur = stepLoop(cur);
+        }
+
+        if (isFixedPoint) completeLevel();
+      }
+
+      wrap.append(nodesRow, timeline);
+      root.appendChild(wrap);
+      update();
+    },
+
+    // =========================================================================
+    // LEVEL 5: 05 // BASE_DRIFT (Dynamic Shifting-Radix Numeric Lock + Numpad)
+    // =========================================================================
+    (root) => {
+      // Player enters 4 digits d0, d1, d2, d3.
+      // Each position has its own radix R = [5, 7, 4, 6] (shuffled per run).
+      // Value = d0*(R1*R2*R3) + d1*(R2*R3) + d2*(R3) + d3 (mixed-radix positional value!)
+      // Each digit d_i must be < R[i].
+      const radices = [5, 6, 4, 7];
+      for (let i = radices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [radices[i], radices[j]] = [radices[j], radices[i]];
+      }
+      const secretDigits = radices.map(r => Math.floor(Math.random() * r));
+      if (secretDigits.every(d => d === 0)) secretDigits[2] = 2;
+
+      function evalMixed(arr) {
+        let total = 0;
+        for (let i = 0; i < arr.length; i++) {
+          total = total * radices[i] + arr[i];
+        }
+        return total;
+      }
+
+      const targetVal = evalMixed(secretDigits);
+      let entered = [];
+
+      const wrap = document.createElement('div');
+      wrap.className = 'l5-wrap';
+
+      const hud = document.createElement('div');
+      hud.className = 'l5-hud';
+
+      const tgtBox = document.createElement('div');
+      tgtBox.className = 'l5-box';
+      tgtBox.innerHTML = `<span class="l5-lbl">TARGET_DEC</span><span class="l5-val" style="color:#22c55e">${targetVal}</span>`;
+
+      const curBox = document.createElement('div');
+      curBox.className = 'l5-box';
+      const curValEl = document.createElement('span');
+      curValEl.className = 'l5-val';
+      curValEl.style.color = '#38bdf8';
+      curBox.innerHTML = `<span class="l5-lbl">CURRENT_DEC</span>`;
+      curBox.appendChild(curValEl);
+
+      const radBox = document.createElement('div');
+      radBox.className = 'l5-box';
+      const radValEl = document.createElement('span');
+      radValEl.className = 'l5-val';
+      radValEl.style.color = '#f59e0b';
+      radBox.innerHTML = `<span class="l5-lbl">NEXT_RADIX</span>`;
+      radBox.appendChild(radValEl);
+
+      hud.append(tgtBox, curBox, radBox);
+
+      const seqRow = document.createElement('div');
+      seqRow.className = 'l5-seq';
+      const digitEls = radices.map((r, i) => {
+        const box = document.createElement('div');
+        box.className = 'l5-digit';
+        box.innerHTML = `<span class="l5-dnum">_</span><span class="l5-dbase">B-${r}</span>`;
+        seqRow.appendChild(box);
+        return box;
+      });
+
+      function update() {
+        const curSum = evalMixed(entered);
+        curValEl.textContent = curSum;
+        const nextIdx = entered.length;
+        radValEl.textContent = nextIdx < 4 ? `BASE-${radices[nextIdx]}` : 'LOCKED';
+
+        digitEls.forEach((el, i) => {
+          el.classList.toggle('active', i === nextIdx);
+          el.querySelector('.l5-dnum').textContent = entered[i] !== undefined ? entered[i] : '_';
+        });
+
+        if (entered.length === 4 && curSum === targetVal) {
           completeLevel();
         }
       }
 
-      const pushBtn = document.createElement('button');
-      pushBtn.className = 'btn-secondary';
-      pushBtn.textContent = '[1] IN → STK';
-      pushBtn.onclick = doPush;
-
-      const popBtn = document.createElement('button');
-      popBtn.className = 'btn-primary';
-      popBtn.textContent = '[2] STK → OUT';
-      popBtn.onclick = doPop;
-
-      setKeyHandler((e) => {
-        if (e.key === '1' || e.key === 'ArrowDown') doPush();
-        else if (e.key === '2' || e.key === 'Enter' || e.key === 'ArrowRight') doPop();
-      });
-
-      function fillBox(el, arr) {
-        el.innerHTML = '';
-        arr.forEach(v => {
-          const d = document.createElement('div');
-          d.className = 'l9-item';
-          d.textContent = v;
-          el.appendChild(d);
-        });
-      }
-
-      function render() {
-        fillBox(inBox, [...input].reverse());
-        fillBox(stBox, stack);
-        fillBox(outBox, output);
-      }
-
-      btns.append(pushBtn, popBtn);
-      wrap.append(targetRow, lanes, btns);
-      root.appendChild(wrap);
-      render();
-    },
-
-    // 10. 5-Layer XOR Sprite Overlay (Constructed from exact XOR subset -> 100% Solvable)
-    (root) => {
-      const masks = Array.from({ length: 5 }, () =>
-        Array.from({ length: 25 }, () => (Math.random() < 0.42 ? 1 : 0))
-      );
-      const sol = [1, 0, 1, 1, 0];
-      // Shuffle solution mask indices
-      for (let i = sol.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [sol[i], sol[j]] = [sol[j], sol[i]];
-      }
-      const target = new Array(25).fill(0);
-      sol.forEach((use, m) => {
-        if (use) masks[m].forEach((bit, i) => (target[i] ^= bit));
-      });
-      const active = [0, 0, 0, 0, 0];
-
-      const wrap = document.createElement('div');
-      wrap.className = 'l10-wrap';
-      const top = document.createElement('div');
-      top.className = 'l10-top';
-
-      function makeMini(arr, cls = 'on') {
-        const g = document.createElement('div');
-        g.className = 'l10-mini';
-        arr.forEach(b => {
-          const px = document.createElement('div');
-          px.className = 'l10-px' + (b ? ' ' + cls : '');
-          g.appendChild(px);
-        });
-        return g;
-      }
-
-      const curBox = document.createElement('div');
-      const tgtBox = makeMini(target, 'target-on');
-      top.append(curBox, tgtBox);
-
-      const layerRow = document.createElement('div');
-      layerRow.className = 'l10-layers';
-      const layerBtns = masks.map((m, idx) => {
-        const b = document.createElement('button');
-        b.className = 'l10-layer-btn';
-        b.appendChild(makeMini(m, 'on'));
-        b.onclick = () => toggleLayer(idx);
-        layerRow.appendChild(b);
-        return b;
-      });
-
-      function toggleLayer(idx) {
-        active[idx] ^= 1;
-        layerBtns[idx].classList.toggle('active', active[idx] === 1);
-        beep(450, 0.05);
-        update();
-      }
-
-      function update() {
-        const cur = new Array(25).fill(0);
-        active.forEach((use, m) => {
-          if (use) masks[m].forEach((bit, i) => (cur[i] ^= bit));
-        });
-        curBox.innerHTML = '';
-        curBox.appendChild(makeMini(cur, 'on'));
-        if (cur.every((b, i) => b === target[i])) completeLevel();
-      }
-
-      setKeyHandler((e) => {
-        if (e.key >= '1' && e.key <= '5') {
-          toggleLayer(parseInt(e.key, 10) - 1);
+      const numpad = createNumpad({
+        onDigit: (d) => {
+          if (entered.length >= 4) return;
+          const maxR = radices[entered.length];
+          if (d >= maxR) {
+            flashError();
+            return;
+          }
+          entered.push(d);
+          beep(420 + d * 35, 0.05);
+          update();
+        },
+        onBackspace: () => {
+          entered.pop();
+          beep(320, 0.04);
+          update();
+        },
+        onClear: () => {
+          entered = [];
+          beep(300, 0.04);
+          update();
+        },
+        onEnter: () => {
+          if (entered.length === 4 && evalMixed(entered) === targetVal) completeLevel();
+          else flashError();
         }
       });
 
-      wrap.append(top, layerRow);
+      setKeyHandler(numpad.handleKey);
+      wrap.append(hud, seqRow, numpad.element);
       root.appendChild(wrap);
       update();
     },
 
-    // 11. 5-Bit DAC Voltage Bridge (1..31V)
+    // =========================================================================
+    // LEVEL 6: 06 // ANTI_PHASE (Destructive Acoustic Harmonic Cancellation)
+    // =========================================================================
     (root) => {
-      const weights = [16, 8, 4, 2, 1];
-      const target = 9 + Math.floor(Math.random() * 22);
-      const state = [0, 0, 0, 0, 0];
+      // Target wave is sum of 3 harmonics: f=1, 2, 3 with secret integer phases (0..7 -> * PI/4)
+      const secretPhase = [
+        Math.floor(Math.random() * 8),
+        Math.floor(Math.random() * 8),
+        Math.floor(Math.random() * 8)
+      ];
+      // Destructive cancellation requires anti-phase = (secretPhase[k] + 4) % 8
+      const userPhase = secretPhase.map(p => (p + 1 + Math.floor(Math.random() * 6)) % 8);
+
+      const W = 460, H = 165;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      canvas.style.borderRadius = '10px';
+      canvas.style.border = '1px solid #283548';
+      canvas.style.background = '#070b14';
+      const ctx = canvas.getContext('2d');
+
+      const wrap = document.createElement('div');
+      wrap.className = 'l6-wrap';
+
+      const slidersRow = document.createElement('div');
+      slidersRow.className = 'l6-sliders';
+
+      const sliderEls = [0, 1, 2].map(k => {
+        const box = document.createElement('div');
+        box.className = 'l6-ctrl';
+        const lbl = document.createElement('div');
+        lbl.style.fontSize = '11px';
+        lbl.style.fontWeight = '800';
+        lbl.style.color = '#38bdf8';
+        lbl.textContent = `HARM_0${k + 1} [${userPhase[k]}]`;
+
+        const inp = document.createElement('input');
+        inp.type = 'range';
+        inp.min = '0';
+        inp.max = '7';
+        inp.step = '1';
+        inp.value = String(userPhase[k]);
+        inp.oninput = () => {
+          userPhase[k] = parseInt(inp.value, 10);
+          lbl.textContent = `HARM_0${k + 1} [${userPhase[k]}]`;
+          beep(350 + userPhase[k] * 30, 0.03);
+          drawWave();
+        };
+
+        box.append(lbl, inp);
+        slidersRow.appendChild(box);
+        return inp;
+      });
+
+      function drawWave() {
+        ctx.clearRect(0, 0, W, H);
+        const midY = H / 2;
+
+        // Zero baseline
+        ctx.strokeStyle = '#283548';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, midY);
+        ctx.lineTo(W, midY);
+        ctx.stroke();
+
+        let maxResidual = 0;
+
+        // Incoming wave (dashed cyan)
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 2) {
+          const t = (x / W) * Math.PI * 2;
+          let inc = 0;
+          for (let k = 0; k < 3; k++) {
+            inc += Math.sin((k + 1) * t + (secretPhase[k] * Math.PI) / 4);
+          }
+          const y = midY - inc * 22;
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Resultant sum wave (neon green when flat, amber otherwise)
+        const pts = [];
+        for (let x = 0; x <= W; x += 2) {
+          const t = (x / W) * Math.PI * 2;
+          let sum = 0;
+          for (let k = 0; k < 3; k++) {
+            const inc = Math.sin((k + 1) * t + (secretPhase[k] * Math.PI) / 4);
+            const anti = Math.sin((k + 1) * t + (userPhase[k] * Math.PI) / 4);
+            sum += inc + anti;
+          }
+          maxResidual = Math.max(maxResidual, Math.abs(sum));
+          pts.push({ x, y: midY - sum * 22 });
+        }
+
+        const isFlat = maxResidual < 0.05;
+        ctx.strokeStyle = isFlat ? '#22c55e' : '#f59e0b';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        ctx.stroke();
+
+        if (isFlat) completeLevel();
+      }
+
+      wrap.append(canvas, slidersRow);
+      root.appendChild(wrap);
+      drawWave();
+    },
+
+    // =========================================================================
+    // LEVEL 7: 07 // CELL_SEED (Inverse 1D Cellular Automaton - Rule 90 XOR)
+    // =========================================================================
+    (root) => {
+      const N = 7;
+      function stepRule90(row) {
+        return row.map((_, i) => {
+          const L = i > 0 ? row[i - 1] : 0;
+          const R = i < N - 1 ? row[i + 1] : 0;
+          return L ^ R;
+        });
+      }
+
+      // Generate valid non-trivial T=0 seed -> compute T=2 target
+      const secretSeed = Array.from({ length: N }, () => (Math.random() < 0.5 ? 1 : 0));
+      if (secretSeed.every(v => v === 0)) secretSeed[3] = 1;
+      const targetT2 = stepRule90(stepRule90(secretSeed));
+      if (targetT2.every(v => v === 0)) {
+        secretSeed[2] = 1;
+        secretSeed[4] = 0;
+      }
+      const finalTarget = stepRule90(stepRule90(secretSeed));
+
+      const userSeed = new Array(N).fill(0);
+
+      const wrap = document.createElement('div');
+      wrap.className = 'l7-wrap';
+
+      function makeRow(label, editable = false) {
+        const rw = document.createElement('div');
+        rw.className = 'l7-row-wrap';
+        const lbl = document.createElement('div');
+        lbl.className = 'l7-tlabel';
+        lbl.textContent = label;
+        const cells = document.createElement('div');
+        cells.className = 'l7-cells';
+        const els = Array.from({ length: N }, (_, i) => {
+          const c = document.createElement('button');
+          c.className = 'l7-cell' + (editable ? ' seed' : '');
+          if (editable) {
+            c.onclick = () => {
+              userSeed[i] ^= 1;
+              beep(440 + i * 25, 0.05);
+              update();
+            };
+          }
+          cells.appendChild(c);
+          return c;
+        });
+        rw.append(lbl, cells);
+        return { row: rw, els };
+      }
+
+      const r0 = makeRow('T=0', true);
+      const r1 = makeRow('T=1', false);
+      const r2 = makeRow('T=2', false);
+      const rTgt = makeRow('TGT', false);
+
+      rTgt.els.forEach((el, i) => {
+        if (finalTarget[i] === 1) el.classList.add('target-on');
+      });
+
+      function update() {
+        const g1 = stepRule90(userSeed);
+        const g2 = stepRule90(g1);
+
+        r0.els.forEach((el, i) => el.classList.toggle('on', userSeed[i] === 1));
+        r1.els.forEach((el, i) => el.classList.toggle('on', g1[i] === 1));
+        r2.els.forEach((el, i) => el.classList.toggle('on', g2[i] === 1));
+
+        if (g2.every((v, i) => v === finalTarget[i])) {
+          completeLevel();
+        }
+      }
+
+      setKeyHandler((e) => {
+        if (e.key >= '1' && e.key <= '7') {
+          const idx = parseInt(e.key, 10) - 1;
+          userSeed[idx] ^= 1;
+          beep(440 + idx * 25, 0.05);
+          update();
+        }
+      });
+
+      wrap.append(r0.row, r1.row, r2.row, rTgt.row);
+      root.appendChild(wrap);
+      update();
+    },
+
+    // =========================================================================
+    // LEVEL 8: 08 // BRAID_ARTIN (4-Strand Artin Braid Group Untangling)
+    // =========================================================================
+    (root) => {
+      // 4 colored strands start at top [0, 1, 2, 3].
+      // 4 sequential crossing layers apply adjacent swaps.
+      // Player clicks swap buttons at the bottom to append inverse generators until bottom order === [0, 1, 2, 3].
+      const COLORS = ['#ef4444', '#38bdf8', '#22c55e', '#f59e0b'];
+      const fixedCrossings = [];
+      let order = [0, 1, 2, 3];
+      for (let step = 0; step < 5; step++) {
+        const idx = Math.floor(Math.random() * 3);
+        const over = Math.random() < 0.5;
+        fixedCrossings.push({ idx, over });
+        [order[idx], order[idx + 1]] = [order[idx + 1], order[idx]];
+      }
+      if (order.every((v, i) => v === i)) {
+        fixedCrossings.push({ idx: 1, over: true });
+      }
+
+      let playerSwaps = [];
+
+      const W = 320, H = 250;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      canvas.style.borderRadius = '10px';
+      canvas.style.border = '1px solid #283548';
+      canvas.style.background = '#070b14';
+      const ctx = canvas.getContext('2d');
+
+      function drawBraid() {
+        ctx.clearRect(0, 0, W, H);
+        const allSwaps = [...fixedCrossings, ...playerSwaps];
+        const rows = allSwaps.length;
+        const marginX = 56;
+        const stepX = (W - marginX * 2) / 3;
+        const topY = 24;
+        const botY = H - 24;
+        const rowH = (botY - topY) / Math.max(rows, 1);
+
+        let cur = [0, 1, 2, 3];
+
+        // Top ports
+        for (let s = 0; s < 4; s++) {
+          ctx.fillStyle = COLORS[s];
+          ctx.beginPath();
+          ctx.arc(marginX + s * stepX, topY - 8, 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        allSwaps.forEach((sw, rIdx) => {
+          const y0 = topY + rIdx * rowH;
+          const y1 = y0 + rowH;
+          const next = [...cur];
+          [next[sw.idx], next[sw.idx + 1]] = [next[sw.idx + 1], next[sw.idx]];
+
+          // Draw non-swapping strands
+          for (let s = 0; s < 4; s++) {
+            if (s === sw.idx || s === sw.idx + 1) continue;
+            const x = marginX + s * stepX;
+            ctx.strokeStyle = COLORS[cur[s]];
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(x, y0);
+            ctx.lineTo(x, y1);
+            ctx.stroke();
+          }
+
+          // Draw under strand first, then gap + over strand
+          const underPos = sw.over ? sw.idx + 1 : sw.idx;
+          const overPos = sw.over ? sw.idx : sw.idx + 1;
+          const underTarget = sw.over ? sw.idx : sw.idx + 1;
+          const overTarget = sw.over ? sw.idx + 1 : sw.idx;
+
+          function drawCurve(p0, p1, color, isOver) {
+            const x0 = marginX + p0 * stepX;
+            const x1 = marginX + p1 * stepX;
+            if (isOver) {
+              ctx.strokeStyle = '#070b14';
+              ctx.lineWidth = 11;
+              ctx.beginPath();
+              ctx.moveTo(x0, y0);
+              ctx.bezierCurveTo(x0, y0 + rowH * 0.5, x1, y1 - rowH * 0.5, x1, y1);
+              ctx.stroke();
+            }
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(x0, y0);
+            ctx.bezierCurveTo(x0, y0 + rowH * 0.5, x1, y1 - rowH * 0.5, x1, y1);
+            ctx.stroke();
+          }
+
+          drawCurve(underPos, underTarget, COLORS[cur[underPos]], false);
+          drawCurve(overPos, overTarget, COLORS[cur[overPos]], true);
+
+          cur = next;
+        });
+
+        // Bottom target ports (fixed colors 0, 1, 2, 3)
+        for (let s = 0; s < 4; s++) {
+          const x = marginX + s * stepX;
+          ctx.fillStyle = COLORS[s];
+          ctx.beginPath();
+          ctx.arc(x, botY + 8, 7, 0, Math.PI * 2);
+          ctx.fill();
+          if (cur[s] === s) {
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+        }
+
+        if (cur.every((v, i) => v === i)) {
+          completeLevel();
+        }
+      }
+
+      const wrap = document.createElement('div');
+      wrap.className = 'l8-wrap';
+      const btnRow = document.createElement('div');
+      btnRow.className = 'l8-swaps';
+
+      [0, 1, 2].forEach(idx => {
+        const b = document.createElement('button');
+        b.className = 'btn-secondary';
+        b.textContent = `σ${idx + 1} [${idx + 1}⇄${idx + 2}]`;
+        b.onclick = () => {
+          if (playerSwaps.length >= 6) playerSwaps.shift();
+          playerSwaps.push({ idx, over: true });
+          beep(420 + idx * 55, 0.05);
+          drawBraid();
+        };
+        btnRow.appendChild(b);
+      });
+
+      setKeyHandler((e) => {
+        if (e.key >= '1' && e.key <= '3') {
+          const idx = parseInt(e.key, 10) - 1;
+          btnRow.children[idx].click();
+        }
+      });
+
+      wrap.append(canvas, btnRow);
+      root.appendChild(wrap);
+      drawBraid();
+    },
+
+    // =========================================================================
+    // LEVEL 9: 09 // GRAVITY_SLING (Blind Gravitational Lensing Probe)
+    // =========================================================================
+    (root) => {
+      const W = 380, H = 260;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      canvas.style.borderRadius = '10px';
+      canvas.style.border = '1px solid #283548';
+      canvas.style.background = '#070b14';
+      const ctx = canvas.getContext('2d');
+
+      const emitter = { x: 26, y: H / 2 };
+      const target = { x: W - 28, y: 45 + Math.random() * (H - 90), r: 14 };
+
+      // 2 invisible gravity wells placed centrally
+      const wells = [
+        { x: W * 0.42, y: H * 0.32, m: 240 },
+        { x: W * 0.62, y: H * 0.68, m: 240 }
+      ];
+
+      let angleDeg = 0;
+      let speed = 3.6;
+      const trails = [];
+      let revealed = false;
+
+      function simulateProbe(ang, spd) {
+        const rad = (ang * Math.PI) / 180;
+        let x = emitter.x, y = emitter.y;
+        let vx = Math.cos(rad) * spd;
+        let vy = Math.sin(rad) * spd;
+        const pts = [{ x, y }];
+        let hit = false;
+
+        for (let step = 0; step < 260; step++) {
+          let ax = 0, ay = 0;
+          for (const w of wells) {
+            const dx = w.x - x;
+            const dy = w.y - y;
+            const d2 = Math.max(dx * dx + dy * dy, 220);
+            const f = w.m / d2;
+            const d = Math.sqrt(d2);
+            ax += (dx / d) * f;
+            ay += (dy / d) * f;
+          }
+          vx += ax;
+          vy += ay;
+          x += vx;
+          y += vy;
+          pts.push({ x, y });
+
+          if (Math.hypot(x - target.x, y - target.y) <= target.r) {
+            hit = true;
+            break;
+          }
+          if (x < 0 || x > W || y < 0 || y > H) break;
+        }
+        return { pts, hit };
+      }
+
+      function drawField() {
+        ctx.clearRect(0, 0, W, H);
+
+        // Faint coordinate grid
+        ctx.strokeStyle = 'rgba(40, 53, 72, 0.35)';
+        ctx.lineWidth = 1;
+        for (let gx = 40; gx < W; gx += 40) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+        }
+        for (let gy = 40; gy < H; gy += 40) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+        }
+
+        // Reveal wells only on hit
+        if (revealed) {
+          wells.forEach(w => {
+            ctx.strokeStyle = 'rgba(245, 158, 11, 0.5)';
+            ctx.beginPath();
+            ctx.arc(w.x, w.y, 16, 0, Math.PI * 2);
+            ctx.stroke();
+          });
+        }
+
+        // Past probe trails
+        trails.forEach((tr, idx) => {
+          ctx.strokeStyle = tr.hit ? '#22c55e' : `rgba(56, 189, 248, ${0.22 + (idx / trails.length) * 0.55})`;
+          ctx.lineWidth = tr.hit ? 3 : 1.5;
+          ctx.beginPath();
+          tr.pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+          ctx.stroke();
+        });
+
+        // Aim vector preview
+        const rad = (angleDeg * Math.PI) / 180;
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(emitter.x, emitter.y);
+        ctx.lineTo(emitter.x + Math.cos(rad) * 26, emitter.y + Math.sin(rad) * 26);
+        ctx.stroke();
+
+        // Emitter
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(emitter.x, emitter.y, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Target Receiver
+        ctx.strokeStyle = revealed ? '#22c55e' : '#ef4444';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(target.x, target.y, target.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      const wrap = document.createElement('div');
+      wrap.className = 'l9-wrap';
+
+      const panel = document.createElement('div');
+      panel.className = 'l9-panel';
+
+      const angBox = document.createElement('div');
+      angBox.className = 'l9-box';
+      const angLbl = document.createElement('span');
+      angLbl.style.fontSize = '11px';
+      angLbl.style.fontWeight = '800';
+      angLbl.textContent = `ANGLE: ${angleDeg}°`;
+      const angInp = document.createElement('input');
+      angInp.type = 'range'; angInp.min = '-65'; angInp.max = '65'; angInp.value = '0';
+      angInp.oninput = () => {
+        angleDeg = parseInt(angInp.value, 10);
+        angLbl.textContent = `ANGLE: ${angleDeg}°`;
+        drawField();
+      };
+      angBox.append(angLbl, angInp);
+
+      const spdBox = document.createElement('div');
+      spdBox.className = 'l9-box';
+      const spdLbl = document.createElement('span');
+      spdLbl.style.fontSize = '11px';
+      spdLbl.style.fontWeight = '800';
+      spdLbl.textContent = `THRUST: ${speed.toFixed(1)}`;
+      const spdInp = document.createElement('input');
+      spdInp.type = 'range'; spdInp.min = '2.4'; spdInp.max = '5.2'; spdInp.step = '0.1'; spdInp.value = '3.6';
+      spdInp.oninput = () => {
+        speed = parseFloat(spdInp.value);
+        spdLbl.textContent = `THRUST: ${speed.toFixed(1)}`;
+        drawField();
+      };
+      spdBox.append(spdLbl, spdInp);
+
+      const fireBtn = document.createElement('button');
+      fireBtn.className = 'btn-primary';
+      fireBtn.textContent = '[FIRE PROBE]';
+      function fire() {
+        const res = simulateProbe(angleDeg, speed);
+        if (trails.length >= 5) trails.shift();
+        trails.push(res);
+        if (res.hit) {
+          revealed = true;
+          drawField();
+          completeLevel();
+        } else {
+          beep(360, 0.06);
+          drawField();
+        }
+      }
+      fireBtn.onclick = fire;
+
+      setKeyHandler((e) => {
+        if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); fire(); }
+      });
+
+      panel.append(angBox, spdBox, fireBtn);
+      wrap.append(canvas, panel);
+      root.appendChild(wrap);
+      drawField();
+    },
+
+    // =========================================================================
+    // LEVEL 10: 10 // QUANTUM_ENTANGLE (4x4 Entangled Spin Pairs)
+    // =========================================================================
+    (root) => {
+      // 16 qubits partitioned into 8 disjoint entangled pairs.
+      // Clicking cell i flips both i and partner[i].
+      // Since we scramble by clicking random pairs from solved state (+1 everywhere), 100% solvable!
+      const indices = Array.from({ length: 16 }, (_, i) => i);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      const partner = new Array(16);
+      for (let k = 0; k < 16; k += 2) {
+        partner[indices[k]] = indices[k + 1];
+        partner[indices[k + 1]] = indices[k];
+      }
+
+      const spins = new Array(16).fill(1);
+      // Flip 5 distinct pairs
+      for (let k = 0; k < 10; k += 2) {
+        spins[indices[k]] *= -1;
+        spins[indices[k + 1]] *= -1;
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'l10-grid';
+
+      const btns = spins.map((_, i) => {
+        const b = document.createElement('button');
+        b.className = 'l10-q';
+        b.onclick = () => {
+          const p = partner[i];
+          spins[i] *= -1;
+          spins[p] *= -1;
+          beep(spins[i] === 1 ? 520 : 340, 0.05);
+          update();
+          btns[i].classList.add('flash');
+          btns[p].classList.add('flash');
+          setTimeout(() => {
+            btns[i].classList.remove('flash');
+            btns[p].classList.remove('flash');
+          }, 220);
+          if (spins.every(s => s === 1)) completeLevel();
+        };
+        grid.appendChild(b);
+        return b;
+      });
+
+      function update() {
+        btns.forEach((b, i) => {
+          const up = spins[i] === 1;
+          b.textContent = up ? '+1' : '-1';
+          b.classList.toggle('up', up);
+        });
+      }
+
+      update();
+      root.appendChild(grid);
+    },
+
+    // =========================================================================
+    // LEVEL 11: 11 // SUBTRACT_CMY (Subtractive Optical CMY Filtration)
+    // =========================================================================
+    (root) => {
+      // White light = [1, 1, 1] (R, G, B).
+      // Cyan filter blocks R -> [0, 1, 1]
+      // Magenta filter blocks G -> [1, 0, 1]
+      // Yellow filter blocks B -> [1, 1, 0]
+      // Combining filters multiplies RGB channels!
+      function rgbToCss([r, g, b]) {
+        return `rgb(${r ? 245 : 22}, ${g ? 245 : 28}, ${b ? 245 : 42})`;
+      }
+
+      function evalFilters([c, m, y]) {
+        return [c ? 0 : 1, m ? 0 : 1, y ? 0 : 1];
+      }
+
+      // Generate 3 distinct non-white target combinations
+      const presets = [
+        [1, 0, 0], // Cyan
+        [0, 1, 0], // Magenta
+        [0, 0, 1], // Yellow
+        [1, 1, 0], // Blue
+        [1, 0, 1], // Green
+        [0, 1, 1], // Red
+        [1, 1, 1]  // Black
+      ];
+      for (let i = presets.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [presets[i], presets[j]] = [presets[j], presets[i]];
+      }
+      const targets = [presets[0], presets[1], presets[2]].map(evalFilters);
+      const state = [
+        [0, 0, 0],
+        [0, 0, 0],
+        [0, 0, 0]
+      ];
 
       const wrap = document.createElement('div');
       wrap.className = 'l11-wrap';
+      const row = document.createElement('div');
+      row.className = 'l11-sensors';
 
-      const meter = document.createElement('div');
-      meter.className = 'l11-meter';
-      const curEl = document.createElement('div');
-      curEl.className = 'l11-val';
-      curEl.style.color = '#22c55e';
-      const tgtEl = document.createElement('div');
-      tgtEl.className = 'l11-val';
-      tgtEl.style.color = '#38bdf8';
-      tgtEl.textContent = `${target}V`;
-      meter.append(curEl, tgtEl);
+      const nodeEls = [0, 1, 2].map(n => {
+        const card = document.createElement('div');
+        card.className = 'l11-node';
 
-      const swRow = document.createElement('div');
-      swRow.className = 'l11-switches';
-      const swBtns = weights.map((w, i) => {
-        const b = document.createElement('button');
-        b.className = 'l11-sw';
-        b.textContent = `+${w}V`;
-        b.onclick = () => toggleRail(i);
-        swRow.appendChild(b);
-        return b;
-      });
+        const swatches = document.createElement('div');
+        swatches.className = 'l11-swatches';
+        const curSw = document.createElement('div');
+        curSw.className = 'l11-swatch';
+        const tgtSw = document.createElement('div');
+        tgtSw.className = 'l11-swatch';
+        tgtSw.style.background = rgbToCss(targets[n]);
+        swatches.append(curSw, tgtSw);
 
-      function toggleRail(i) {
-        state[i] ^= 1;
-        swBtns[i].classList.toggle('on', state[i] === 1);
-        beep(380 + weights[i] * 12, 0.05);
-        update();
-      }
+        const fRow = document.createElement('div');
+        fRow.className = 'l11-filters';
+        const fClasses = ['c', 'm', 'y'];
+        const fLabels = ['C', 'M', 'Y'];
 
-      function update() {
-        const sum = state.reduce((s, on, i) => s + (on ? weights[i] : 0), 0);
-        curEl.textContent = `${sum}V`;
-        if (sum === target) completeLevel();
-      }
-
-      setKeyHandler((e) => {
-        if (e.key >= '1' && e.key <= '5') {
-          toggleRail(parseInt(e.key, 10) - 1);
-        }
-      });
-
-      wrap.append(meter, swRow);
-      root.appendChild(wrap);
-      update();
-    },
-
-    // 12. 5x5 Knight's Tour (Goal 18 nodes - 25x25 board always has full 25-node Hamiltonian tour)
-    (root) => {
-      const GOAL = 18;
-      let path = [0];
-
-      function isKnight(a, b) {
-        const r1 = Math.floor(a / 5), c1 = a % 5;
-        const r2 = Math.floor(b / 5), c2 = b % 5;
-        const dr = Math.abs(r1 - r2), dc = Math.abs(c1 - c2);
-        return (dr === 2 && dc === 1) || (dr === 1 && dc === 2);
-      }
-
-      const grid = document.createElement('div');
-      grid.className = 'l12-grid';
-
-      function undoStep() {
-        if (path.length > 1) {
-          path.pop();
-          beep(320, 0.05);
-          render();
-        }
-      }
-
-      function render() {
-        grid.innerHTML = '';
-        const cur = path[path.length - 1];
-        for (let i = 0; i < 25; i++) {
-          const cell = document.createElement('button');
-          const vIdx = path.indexOf(i);
-          const valid = vIdx === -1 && isKnight(cur, i);
-          cell.className = 'l12-cell' +
-            (i === cur ? ' current' : vIdx !== -1 ? ' visited' : valid ? ' valid' : '');
-          cell.textContent = i === cur ? `${path.length}/${GOAL}` : vIdx !== -1 ? vIdx + 1 : '';
-          cell.onclick = () => {
-            if (valid) {
-              path.push(i);
-              beep(420 + path.length * 18, 0.05);
-              render();
-              if (path.length >= GOAL) completeLevel();
-            } else if (i === cur) {
-              undoStep();
-            }
-          };
-          grid.appendChild(cell);
-        }
-      }
-
-      setKeyHandler((e) => {
-        if (e.key === 'Backspace') {
-          e.preventDefault();
-          undoStep();
-        }
-      });
-
-      render();
-      root.appendChild(grid);
-    },
-
-    // 13. 7x7 Radar Triangulation (4 Corner Beacons)
-    (root) => {
-      const N = 7;
-      const beacons = [0, 6, 42, 48];
-      let target;
-      do {
-        target = Math.floor(Math.random() * 49);
-      } while (beacons.includes(target));
-
-      function dist(a, b) {
-        return Math.abs(Math.floor(a / N) - Math.floor(b / N)) + Math.abs((a % N) - (b % N));
-      }
-
-      const grid = document.createElement('div');
-      grid.className = 'l13-grid';
-      for (let i = 0; i < 49; i++) {
-        const cell = document.createElement('button');
-        cell.className = 'l13-cell';
-        if (beacons.includes(i)) {
-          cell.classList.add('beacon');
-          cell.textContent = dist(i, target);
-        } else {
-          cell.onclick = () => {
-            if (i === target) {
-              cell.classList.add('found');
-              cell.textContent = '✓';
-              completeLevel();
-            } else {
-              cell.classList.add('miss');
-              cell.textContent = dist(i, target);
-              beep(240, 0.06);
-            }
-          };
-        }
-        grid.appendChild(cell);
-      }
-      root.appendChild(grid);
-    },
-
-    // 14. 3x3 Magic Sum Matrix + Numpad & Keyboard (100% Solvable: derived from valid 3x3 matrix)
-    (root) => {
-      // Base valid 3x3 digits (1..9 shuffled)
-      const sol = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-      for (let i = sol.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [sol[i], sol[j]] = [sol[j], sol[i]];
-      }
-
-      const rowTargets = [
-        sol[0] + sol[1] + sol[2],
-        sol[3] + sol[4] + sol[5],
-        sol[6] + sol[7] + sol[8]
-      ];
-      const colTargets = [
-        sol[0] + sol[3] + sol[6],
-        sol[1] + sol[4] + sol[7],
-        sol[2] + sol[5] + sol[8]
-      ];
-
-      // Reveal 4 anchor cells, leave 5 editable
-      const fixedMask = [true, false, false, false, true, false, false, true, true];
-      const values = sol.map((v, i) => (fixedMask[i] ? v : 0));
-      let selected = values.findIndex(v => v === 0);
-
-      const wrap = document.createElement('div');
-      wrap.className = 'l14-wrap';
-
-      const matrix = document.createElement('div');
-      matrix.className = 'l14-matrix';
-
-      const cellEls = [];
-      const rowTgtEls = [];
-      const colTgtEls = [];
-
-      for (let r = 0; r < 3; r++) {
-        for (let c = 0; c < 3; c++) {
-          const idx = r * 3 + c;
+        fLabels.forEach((lbl, fIdx) => {
           const btn = document.createElement('button');
-          btn.className = 'l14-cell' + (fixedMask[idx] ? ' fixed' : '');
-          if (!fixedMask[idx]) {
-            btn.onclick = () => {
-              selected = idx;
-              beep(400, 0.04);
-              renderMatrix();
-            };
-          }
-          matrix.appendChild(btn);
-          cellEls[idx] = btn;
-        }
-        const rt = document.createElement('div');
-        rt.className = 'l14-target';
-        rt.textContent = rowTargets[r];
-        matrix.appendChild(rt);
-        rowTgtEls.push(rt);
-      }
-
-      for (let c = 0; c < 3; c++) {
-        const ct = document.createElement('div');
-        ct.className = 'l14-target';
-        ct.textContent = colTargets[c];
-        matrix.appendChild(ct);
-        colTgtEls.push(ct);
-      }
-      const corner = document.createElement('div');
-      matrix.appendChild(corner);
-
-      function renderMatrix() {
-        cellEls.forEach((el, idx) => {
-          el.textContent = values[idx] === 0 ? '' : values[idx];
-          el.classList.toggle('selected', idx === selected);
+          btn.className = `l11-fbtn ${fClasses[fIdx]}`;
+          btn.textContent = lbl;
+          btn.onclick = () => {
+            state[n][fIdx] ^= 1;
+            btn.classList.toggle('on', state[n][fIdx] === 1);
+            beep(420 + fIdx * 60, 0.05);
+            update();
+          };
+          fRow.appendChild(btn);
         });
 
+        card.append(swatches, fRow);
+        row.appendChild(card);
+        return { card, curSw };
+      });
+
+      function update() {
         let allOk = true;
-        for (let r = 0; r < 3; r++) {
-          const s = values[r * 3] + values[r * 3 + 1] + values[r * 3 + 2];
-          const full = values[r * 3] > 0 && values[r * 3 + 1] > 0 && values[r * 3 + 2] > 0;
-          const ok = full && s === rowTargets[r];
-          rowTgtEls[r].classList.toggle('ok', ok);
-          if (!ok) allOk = false;
-        }
-        for (let c = 0; c < 3; c++) {
-          const s = values[c] + values[c + 3] + values[c + 6];
-          const full = values[c] > 0 && values[c + 3] > 0 && values[c + 6] > 0;
-          const ok = full && s === colTargets[c];
-          colTgtEls[c].classList.toggle('ok', ok);
+        for (let n = 0; n < 3; n++) {
+          const curRgb = evalFilters(state[n]);
+          nodeEls[n].curSw.style.background = rgbToCss(curRgb);
+          const ok = curRgb.every((v, i) => v === targets[n][i]);
+          nodeEls[n].card.classList.toggle('ok', ok);
           if (!ok) allOk = false;
         }
         if (allOk) completeLevel();
       }
 
-      function nextEditable() {
-        for (let step = 1; step <= 9; step++) {
-          const cand = (selected + step) % 9;
-          if (!fixedMask[cand]) {
-            selected = cand;
-            break;
-          }
+      wrap.appendChild(row);
+      root.appendChild(wrap);
+      update();
+    },
+
+    // =========================================================================
+    // LEVEL 12: 12 // PHANTOM_CARRY (Delayed-Carry Pipeline Register + Numpad)
+    // =========================================================================
+    (root) => {
+      // 3 sequential addition stages:
+      // Stage 1: A1 + B1 -> S1 = (A1+B1)%10, C1 = Math.floor((A1+B1)/10)
+      // Stage 2: A2 + B2 + C1 -> S2 = (A2+B2+C1)%10, C2 = Math.floor((A2+B2+C1)/10)
+      // Stage 3: A3 + B3 + C2 -> OUT = A3 + B3 + C2
+      // Player must compute the final Stage 3 register value!
+      const a1 = 5 + Math.floor(Math.random() * 5);
+      const b1 = 6 + Math.floor(Math.random() * 4);
+      const c1 = Math.floor((a1 + b1) / 10);
+
+      const a2 = 4 + Math.floor(Math.random() * 5);
+      const b2 = 5 + Math.floor(Math.random() * 5);
+      const c2 = Math.floor((a2 + b2 + c1) / 10);
+
+      const a3 = 3 + Math.floor(Math.random() * 6);
+      const b3 = 4 + Math.floor(Math.random() * 6);
+      const finalOut = a3 + b3 + c2;
+
+      let inputStr = '';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'l12-wrap';
+
+      const alu = document.createElement('div');
+      alu.className = 'l12-alu';
+
+      const s1 = document.createElement('div');
+      s1.className = 'l12-step';
+      s1.innerHTML = `<span>REG_01</span><span>${a1} + ${b1} → [${(a1 + b1) % 10}]</span>`;
+
+      const s2 = document.createElement('div');
+      s2.className = 'l12-step';
+      s2.innerHTML = `<span>REG_02</span><span>${a2} + ${b2} + C₁ → [${(a2 + b2 + c1) % 10}]</span>`;
+
+      const s3 = document.createElement('div');
+      s3.className = 'l12-step final';
+      s3.innerHTML = `<span>REG_03</span><span>${a3} + ${b3} + C₂ = ?</span>`;
+
+      const disp = document.createElement('div');
+      disp.className = 'l12-disp';
+      disp.textContent = '__';
+
+      alu.append(s1, s2, s3, disp);
+
+      function updateDisp() {
+        disp.textContent = inputStr.length > 0 ? inputStr.padEnd(2, '_') : '__';
+      }
+
+      function checkVal() {
+        if (parseInt(inputStr, 10) === finalOut) {
+          completeLevel();
+        } else {
+          flashError();
+          inputStr = '';
+          updateDisp();
         }
       }
 
       const numpad = createNumpad({
         onDigit: (d) => {
-          if (d === 0 || selected === -1 || fixedMask[selected]) return;
-          values[selected] = d;
+          if (inputStr.length >= 2) return;
+          inputStr += String(d);
           beep(440 + d * 25, 0.05);
-          nextEditable();
-          renderMatrix();
+          updateDisp();
         },
         onBackspace: () => {
-          if (selected !== -1 && !fixedMask[selected]) {
-            values[selected] = 0;
-            beep(320, 0.04);
-            renderMatrix();
-          }
+          inputStr = inputStr.slice(0, -1);
+          beep(320, 0.04);
+          updateDisp();
         },
         onClear: () => {
-          values.forEach((_, i) => { if (!fixedMask[i]) values[i] = 0; });
+          inputStr = '';
           beep(300, 0.04);
-          renderMatrix();
+          updateDisp();
+        },
+        onEnter: checkVal
+      });
+
+      setKeyHandler(numpad.handleKey);
+      wrap.append(alu, numpad.element);
+      root.appendChild(wrap);
+    },
+
+    // =========================================================================
+    // LEVEL 13: 13 // NON_EUCLID_TORUS (Coupled Row-Shift + Center-Block Rotation)
+    // =========================================================================
+    (root) => {
+      // 4x4 grid of symbols. Shifting row r right by 1 ALSO rotates the inner 2x2 core (indices 5,6,10,9) clockwise by 90 deg!
+      // Scrambled by 5 forward moves -> guaranteed 100% solvable.
+      const SYMS = ['▲', '◆', '●', '■', '✦', '✚', '✖', '⬟', '◈', '❖', '⬢', '⬣', '☀', '★', '☾', '⚡'];
+      const target = [...SYMS];
+      let cur = [...SYMS];
+
+      function shiftRowCoupled(arr, r) {
+        const next = [...arr];
+        // Toroidal right shift of row r
+        const base = r * 4;
+        next[base] = arr[base + 3];
+        next[base + 1] = arr[base];
+        next[base + 2] = arr[base + 1];
+        next[base + 3] = arr[base + 2];
+
+        // Orthogonal 2x2 inner core clockwise rotation: 5 -> 6 -> 10 -> 9 -> 5
+        const c5 = next[5], c6 = next[6], c10 = next[10], c9 = next[9];
+        next[6] = c5;
+        next[10] = c6;
+        next[9] = c10;
+        next[5] = c9;
+        return next;
+      }
+
+      for (let k = 0; k < 5; k++) {
+        cur = shiftRowCoupled(cur, Math.floor(Math.random() * 4));
+      }
+      if (cur.every((v, i) => v === target[i])) {
+        cur = shiftRowCoupled(cur, 1);
+      }
+
+      const wrap = document.createElement('div');
+      wrap.className = 'l13-wrap';
+
+      const main = document.createElement('div');
+      main.className = 'l13-main';
+
+      const rBtnsCol = document.createElement('div');
+      rBtnsCol.className = 'l13-row-controls';
+      [0, 1, 2, 3].forEach(r => {
+        const b = document.createElement('button');
+        b.className = 'l13-rbtn';
+        b.textContent = '→';
+        b.onclick = () => {
+          cur = shiftRowCoupled(cur, r);
+          beep(420 + r * 40, 0.05);
+          render();
+          if (cur.every((v, i) => v === target[i])) completeLevel();
+        };
+        rBtnsCol.appendChild(b);
+      });
+
+      const grid = document.createElement('div');
+      grid.className = 'l13-grid';
+      const cellEls = Array.from({ length: 16 }, (_, i) => {
+        const d = document.createElement('div');
+        d.className = 'l13-cell' + ([5, 6, 9, 10].includes(i) ? ' mid' : '');
+        grid.appendChild(d);
+        return d;
+      });
+
+      const mini = document.createElement('div');
+      mini.className = 'l13-mini';
+      target.forEach(s => {
+        const mc = document.createElement('div');
+        mc.className = 'l13-mcell';
+        mc.textContent = s;
+        mini.appendChild(mc);
+      });
+
+      function render() {
+        cellEls.forEach((el, i) => {
+          el.textContent = cur[i];
+          el.classList.toggle('ok', cur[i] === target[i]);
+        });
+      }
+
+      setKeyHandler((e) => {
+        if (e.key >= '1' && e.key <= '4') {
+          rBtnsCol.children[parseInt(e.key, 10) - 1].click();
+        }
+      });
+
+      main.append(rBtnsCol, grid, mini);
+      wrap.appendChild(main);
+      root.appendChild(wrap);
+      render();
+    },
+
+    // =========================================================================
+    // LEVEL 14: 14 // UNIMODULAR_DET (3x3 Integer Matrix det(M) == 1 + Numpad)
+    // =========================================================================
+    (root) => {
+      // Construct an unimodular upper-triangular / shear-transformed 3x3 matrix with exact det(M) === 1!
+      // Start with upper triangular with 1s on diagonal:
+      // [1, a, b]
+      // [0, 1, c]
+      // [0, 0, 1] -> det = 1.
+      // Apply row operation R2 <- R2 + R1 so entries are non-zero integers 1..9!
+      // [1, a, b]
+      // [1, 1+a, b+c]
+      // [0, 0, 1] -> Still exact det === 1!
+      // Apply R3 <- R3 + R2:
+      // [1, a, b]
+      // [1, 1+a, b+c]
+      // [1, 1+a, 1+b+c] -> All positive digits 1..9 and exact det(M) === 1!
+      const a = 1 + Math.floor(Math.random() * 3); // 1..3
+      const b = 1 + Math.floor(Math.random() * 3); // 1..3
+      const c = 1 + Math.floor(Math.random() * 3); // 1..3
+
+      const sol = [
+        1, a, b,
+        1, 1 + a, b + c,
+        1, 1 + a, 1 + b + c
+      ];
+
+      // Editable indices: [1, 4, 8]
+      const editMask = [false, true, false, false, true, false, false, false, true];
+      const vals = sol.map((v, i) => (editMask[i] ? 0 : v));
+      let sel = 1;
+
+      function det3(m) {
+        return (
+          m[0] * (m[4] * m[8] - m[5] * m[7]) -
+          m[1] * (m[3] * m[8] - m[5] * m[6]) +
+          m[2] * (m[3] * m[7] - m[4] * m[6])
+        );
+      }
+
+      const wrap = document.createElement('div');
+      wrap.className = 'l14-wrap';
+
+      const left = document.createElement('div');
+      left.className = 'l14-left';
+
+      const matEl = document.createElement('div');
+      matEl.className = 'l14-mat';
+
+      const cellEls = vals.map((v, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'l14-cell' + (editMask[i] ? ' edit' : '');
+        if (editMask[i]) {
+          btn.onclick = () => {
+            sel = i;
+            beep(400, 0.04);
+            update();
+          };
+        }
+        matEl.appendChild(btn);
+        return btn;
+      });
+
+      const detBadge = document.createElement('div');
+      detBadge.className = 'l14-det';
+      left.append(matEl, detBadge);
+
+      function update() {
+        cellEls.forEach((el, i) => {
+          el.textContent = vals[i] === 0 && editMask[i] ? '_' : vals[i];
+          el.classList.toggle('sel', i === sel);
+        });
+        const d = det3(vals);
+        const allFilled = editMask.every((ed, i) => !ed || vals[i] > 0);
+        detBadge.textContent = `det(M) = ${d}  [TGT: 1]`;
+        detBadge.classList.toggle('ok', allFilled && d === 1);
+        if (allFilled && d === 1) completeLevel();
+      }
+
+      function nextSlot() {
+        const order = [1, 4, 8];
+        const pos = order.indexOf(sel);
+        sel = order[(pos + 1) % order.length];
+      }
+
+      const numpad = createNumpad({
+        onDigit: (d) => {
+          if (d === 0) return;
+          vals[sel] = d;
+          beep(440 + d * 25, 0.05);
+          nextSlot();
+          update();
+        },
+        onBackspace: () => {
+          vals[sel] = 0;
+          beep(320, 0.04);
+          update();
+        },
+        onClear: () => {
+          vals.forEach((_, i) => { if (editMask[i]) vals[i] = 0; });
+          beep(300, 0.04);
+          update();
         },
         onEnter: () => {
-          renderMatrix();
-          flashError();
+          if (det3(vals) === 1) completeLevel();
+          else flashError();
         }
       });
 
       setKeyHandler(numpad.handleKey);
-      wrap.append(matrix, numpad.element);
+      wrap.append(left, numpad.element);
       root.appendChild(wrap);
-      renderMatrix();
+      update();
     },
 
-    // 15. 3-Phase Omega Core Boss (Narrow Timing -> 4x4 Symmetry -> 5-Bit Hex-to-Dec Numpad)
+    // =========================================================================
+    // LEVEL 15: 15 // ATTRACTOR_LOCK (Phase-Space Strange Attractor Stabilization)
+    // =========================================================================
     (root) => {
-      let phase = 0;
+      // Polar/Lissajous nonlinear phase-space oscillator:
+      // r(t) = 68 + 26 * sin(A * t + chaos * sin(7.3 * t))
+      // x = cx + r(t) * cos(B * t), y = cy + r(t) * sin(t)
+      // Player tunes RHO (integer 2..7, target = tgtRho) and BETA (integer 1..6, target = tgtBeta).
+      // Chaos amplitude scales directly with |rho - tgtRho| + |beta - tgtBeta|.
+      // When both match target, chaos = 0 and trajectory locks into a crystal-clear symmetric harmonic orbit!
+      const tgtRho = 3 + Math.floor(Math.random() * 4); // 3..6
+      const tgtBeta = 2 + Math.floor(Math.random() * 4); // 2..5
+      let rho = tgtRho === 3 ? 6 : 3;
+      let beta = tgtBeta === 2 ? 5 : 2;
+
+      const W = 280, H = 250;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      canvas.style.borderRadius = '12px';
+      canvas.style.border = '1px solid #283548';
+      canvas.style.background = '#070b14';
+      const ctx = canvas.getContext('2d');
+
       const wrap = document.createElement('div');
       wrap.className = 'l15-wrap';
 
-      const stepsRow = document.createElement('div');
-      stepsRow.className = 'l15-steps';
-      const stepEls = [0, 1, 2].map(() => {
-        const s = document.createElement('div');
-        s.className = 'l15-step';
-        stepsRow.appendChild(s);
-        return s;
-      });
+      const ctrl = document.createElement('div');
+      ctrl.className = 'l15-controls';
 
-      const content = document.createElement('div');
-      content.style.display = 'flex';
-      content.style.flexDirection = 'column';
-      content.style.alignItems = 'center';
-      content.style.gap = '10px';
-      content.style.width = '100%';
+      const rhoBox = document.createElement('div');
+      rhoBox.className = 'l15-box';
+      const rhoLbl = document.createElement('span');
+      rhoLbl.style.fontSize = '11px';
+      rhoLbl.style.fontWeight = '800';
+      rhoLbl.style.color = '#38bdf8';
+      rhoLbl.textContent = `RHO [ρ]: ${rho}`;
+      const rhoInp = document.createElement('input');
+      rhoInp.type = 'range'; rhoInp.min = '2'; rhoInp.max = '7'; rhoInp.step = '1'; rhoInp.value = String(rho);
+      rhoInp.oninput = () => {
+        rho = parseInt(rhoInp.value, 10);
+        rhoLbl.textContent = `RHO [ρ]: ${rho}`;
+        beep(360 + rho * 35, 0.04);
+      };
+      rhoBox.append(rhoLbl, rhoInp);
 
-      function renderPhase() {
-        if (activeCleanup) { activeCleanup(); activeCleanup = null; }
-        setKeyHandler(null);
+      const betaBox = document.createElement('div');
+      betaBox.className = 'l15-box';
+      const betaLbl = document.createElement('span');
+      betaLbl.style.fontSize = '11px';
+      betaLbl.style.fontWeight = '800';
+      betaLbl.style.color = '#f59e0b';
+      betaLbl.textContent = `BETA [β]: ${beta}`;
+      const betaInp = document.createElement('input');
+      betaInp.type = 'range'; betaInp.min = '1'; betaInp.max = '6'; betaInp.step = '1'; betaInp.value = String(beta);
+      betaInp.oninput = () => {
+        beta = parseInt(betaInp.value, 10);
+        betaLbl.textContent = `BETA [β]: ${beta}`;
+        beep(360 + beta * 40, 0.04);
+      };
+      betaBox.append(betaLbl, betaInp);
 
-        stepEls.forEach((el, i) => {
-          el.className = 'l15-step' + (i < phase ? ' done' : i === phase ? ' active' : '');
-        });
-        content.innerHTML = '';
+      const statusBadge = document.createElement('div');
+      statusBadge.className = 'badge-pill';
+      statusBadge.style.textAlign = 'center';
 
-        if (phase === 0) {
-          // Phase 1: High-precision Timing Lock
-          const track = document.createElement('div');
-          track.className = 'l15-track';
-          const zone = document.createElement('div');
-          zone.className = 'l15-zone';
-          zone.style.left = '44%';
-          zone.style.width = '12%';
-          const cursor = document.createElement('div');
-          cursor.className = 'l15-cursor';
-          track.append(zone, cursor);
+      ctrl.append(rhoBox, betaBox, statusBadge);
 
-          let pos = 0, dir = 1, raf;
-          function tick() {
-            pos += dir * 1.75;
-            if (pos >= 98) { pos = 98; dir = -1; }
-            if (pos <= 0) { pos = 0; dir = 1; }
-            cursor.style.left = `${pos}%`;
-            raf = requestAnimationFrame(tick);
-          }
-          raf = requestAnimationFrame(tick);
-          activeCleanup = () => cancelAnimationFrame(raf);
+      let phase = 0;
+      let stableFrames = 0;
+      let raf;
 
-          function capture() {
-            if (pos >= 43 && pos <= 56) {
-              beep(580, 0.08);
-              phase = 1;
-              renderPhase();
-            } else {
-              flashError();
-            }
-          }
+      function renderOrbit() {
+        ctx.fillStyle = 'rgba(7, 11, 20, 0.28)';
+        ctx.fillRect(0, 0, W, H);
 
-          const btn = document.createElement('button');
-          btn.className = 'btn-primary';
-          btn.textContent = '[CAPTURE]';
-          btn.onclick = capture;
+        const err = Math.abs(rho - tgtRho) + Math.abs(beta - tgtBeta);
+        const chaos = err * 6.5;
+        const cx = W / 2, cy = H / 2;
 
-          setKeyHandler((e) => {
-            if (e.code === 'Space' || e.key === 'Enter') {
-              e.preventDefault();
-              capture();
-            }
-          });
+        ctx.strokeStyle = err === 0 ? '#22c55e' : err <= 2 ? '#f59e0b' : '#ef4444';
+        ctx.lineWidth = err === 0 ? 2.5 : 1.6;
+        ctx.beginPath();
 
-          content.append(track, btn);
-        } else if (phase === 1) {
-          // Phase 2: 4x4 Horizontal Mirror Symmetry
-          const grid = [
-            1, 0, 1, 0,
-            0, 1, 0, 0,
-            1, 1, 0, 1,
-            0, 0, 1, 1
-          ];
-          const box = document.createElement('div');
-          box.className = 'l15-sym-grid';
-          grid.forEach((v, i) => {
-            const c = document.createElement('button');
-            c.className = 'l15-scell' + (v ? ' on' : '');
-            c.onclick = () => {
-              grid[i] ^= 1;
-              c.classList.toggle('on', grid[i] === 1);
-              beep(480, 0.05);
-              let sym = true;
-              for (let r = 0; r < 4; r++) {
-                if (grid[r * 4] !== grid[r * 4 + 3] || grid[r * 4 + 1] !== grid[r * 4 + 2]) {
-                  sym = false;
-                }
-              }
-              if (sym) {
-                phase = 2;
-                renderPhase();
-              }
-            };
-            box.appendChild(c);
-          });
-          content.appendChild(box);
-        } else if (phase === 2) {
-          // Phase 3: Hex-to-Decimal Lock (0x1A .. 0x1F -> 26..31) via Numpad & Keyboard
-          const targetNum = 26 + Math.floor(Math.random() * 6);
-          let decInput = '';
-
-          const headerRow = document.createElement('div');
-          headerRow.style.display = 'flex';
-          headerRow.style.alignItems = 'center';
-          headerRow.style.gap = '14px';
-
-          const hexLbl = document.createElement('div');
-          hexLbl.style.fontSize = '22px';
-          hexLbl.style.fontWeight = '800';
-          hexLbl.style.color = '#38bdf8';
-          hexLbl.textContent = `0x${targetNum.toString(16).toUpperCase()}`;
-
-          const disp = document.createElement('div');
-          disp.className = 'l15-dec-display';
-          disp.textContent = '__';
-
-          headerRow.append(hexLbl, disp);
-
-          function updateDisp() {
-            disp.textContent = decInput.length > 0 ? decInput.padEnd(2, '_') : '__';
-          }
-
-          function checkDec() {
-            if (parseInt(decInput, 10) === targetNum) {
-              completeLevel();
-            } else {
-              flashError();
-              decInput = '';
-              updateDisp();
-            }
-          }
-
-          const numpad = createNumpad({
-            onDigit: (d) => {
-              if (decInput.length >= 2) return;
-              decInput += String(d);
-              beep(460 + d * 28, 0.05);
-              updateDisp();
-            },
-            onBackspace: () => {
-              decInput = decInput.slice(0, -1);
-              beep(320, 0.04);
-              updateDisp();
-            },
-            onClear: () => {
-              decInput = '';
-              beep(300, 0.04);
-              updateDisp();
-            },
-            onEnter: checkDec
-          });
-
-          setKeyHandler(numpad.handleKey);
-          content.append(headerRow, numpad.element);
+        const steps = 260;
+        for (let i = 0; i <= steps; i++) {
+          const t = (i / steps) * Math.PI * 2;
+          const jitter = chaos * Math.sin(11.7 * t + phase * 3.1) * Math.cos(5.3 * t - phase * 2.2);
+          const r = 64 + 26 * Math.sin(rho * t + phase) + jitter;
+          const x = cx + r * Math.cos(beta * t + phase * 0.5);
+          const y = cy + r * Math.sin(t);
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
         }
+        ctx.stroke();
+
+        phase += err === 0 ? 0.025 : 0.09;
+
+        if (err === 0) {
+          stableFrames++;
+          statusBadge.textContent = `ORBIT LOCK: ${Math.min(100, Math.round((stableFrames / 45) * 100))}%`;
+          statusBadge.style.color = '#22c55e';
+          statusBadge.style.borderColor = '#22c55e';
+          if (stableFrames >= 45) {
+            completeLevel();
+            return;
+          }
+        } else {
+          stableFrames = 0;
+          statusBadge.textContent = `ENTROPY DRIFT: ${err}`;
+          statusBadge.style.color = '#ef4444';
+          statusBadge.style.borderColor = '#283548';
+        }
+
+        raf = requestAnimationFrame(renderOrbit);
       }
 
-      wrap.append(stepsRow, content);
+      raf = requestAnimationFrame(renderOrbit);
+      activeCleanup = () => cancelAnimationFrame(raf);
+
+      wrap.append(canvas, ctrl);
       root.appendChild(wrap);
-      renderPhase();
     }
   ];
 
