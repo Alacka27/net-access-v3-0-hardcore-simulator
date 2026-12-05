@@ -728,7 +728,7 @@
   const TOTAL_LEVELS = 15;
   let currentLevel = 0;
   let maxUnlocked = 0; // Strict sequential lock: cannot skip ahead
-  let skipTokens = 1; // One-time level bypass token
+  let skipTokens = 15; // One-time level bypass token
   let solved = new Array(TOTAL_LEVELS).fill(false);
   let activeCleanup = null;
   let activeKeyHandler = null;
