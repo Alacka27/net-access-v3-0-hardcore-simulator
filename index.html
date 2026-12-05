@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NET_ACCESS // v3.0 HARDCORE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070a12;
+    --surface: #0f1624;
+    --surface-alt: #182235;
+    --border: #2a374e;
+    --border-strong: #3f5170;
+    --text: #e2e8f0;
+    --text-muted: #7c8ea8;
+    --primary: #22c55e;
+    --primary-hover: #16a34a;
+    --primary-soft: rgba(34, 197, 94, 0.14);
+    --cyan: #38bdf8;
+    --cyan-soft: rgba(56, 189, 248, 0.14);
+    --green: #22c55e;
+    --green-soft: rgba(34, 197, 94, 0.16);
+    --orange: #f59e0b;
+    --orange-soft: rgba(245, 158, 11, 0.16);
+    --red: #ef4444;
+    --red-soft: rgba(239, 68, 68, 0.16);
+    --shadow: 0 14px 34px -6px rgba(0, 0, 0, 0.75);
+    --radius: 14px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    font-family: "JetBrains Mono", Consolas, Monaco, monospace;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    overflow: hidden;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 800px;
+    height: 100%;
+    max-height: 620px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Topbar & Strict Sequential Level Navigation */
+  .topbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 9px 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+
+  .topbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brand {
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    text-shadow: 0 0 10px rgba(34, 197, 94, 0.35);
+  }
+
+  .brand-tag {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--red-soft);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    color: var(--red);
+  }
+
+  .brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 8px var(--primary);
+    animation: pulse 1.6s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .controls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .btn-icon {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+
+  .btn-icon:hover {
+    background: var(--border);
+    color: var(--text);
+    border-color: var(--primary);
+  }
+
+  .level-nav {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    gap: 4px;
+  }
+
+  .lvl-pill {
+    height: 25px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    font-size: 10px;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.14s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lvl-pill:hover:not(.locked) {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .lvl-pill.locked {
+    background: #0b101b;
+    border-color: #1c2536;
+    color: #3a4861;
+    cursor: not-allowed;
+  }
+
+  .lvl-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #000;
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+  }
+
+  .lvl-pill.solved {
+    background: var(--green-soft);
+    border-color: rgba(34, 197, 94, 0.5);
+    color: var(--green);
+  }
+
+  .lvl-pill.active.solved {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #000;
+  }
+
+  /* Main Stage Card */
+  .stage-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    flex: 1;
+    min-height: 0;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .stage-card.flash-err {
+    border-color: var(--red);
+    box-shadow: 0 0 24px rgba(239, 68, 68, 0.35);
+    animation: shake 0.22s ease;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  .stage-header {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .stage-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-muted);
+    background: var(--surface-alt);
+    padding: 3px 10px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+  }
+
+  .stage-status {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border-strong);
+    transition: all 0.25s;
+  }
+
+  .stage-status.ok {
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+  }
+
+  .stage-body {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 16px;
+  }
+
+  /* Shared Buttons & Numpad */
+  .btn-primary {
+    background: var(--primary);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 12px;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+
+  .btn-primary:hover, .btn-primary.kb-active {
+    background: var(--primary-hover);
+    box-shadow: 0 0 14px rgba(34, 197, 94, 0.5);
+    transform: scale(0.97);
+  }
+
+  .btn-secondary {
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+
+  .btn-secondary:hover, .btn-secondary.kb-active {
+    background: var(--border);
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: scale(0.97);
+  }
+
+  .numpad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .np-key {
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.08s ease;
+  }
+
+  .np-key:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .np-key:active, .np-key.kb-active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #000;
+    transform: scale(0.95);
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.5);
+  }
+
+  .np-key.key-clr {
+    color: var(--red);
+    border-color: rgba(239, 68, 68, 0.45);
+    font-size: 11px;
+  }
+
+  .np-key.key-clr:hover, .np-key.key-clr.kb-active {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+  }
+
+  .np-key.key-ent {
+    color: var(--primary);
+    border-color: rgba(34, 197, 94, 0.55);
+    font-size: 11px;
+  }
+
+  .np-key.key-ent:hover, .np-key.key-ent.kb-active {
+    background: var(--primary);
+    color: #000;
+    border-color: var(--primary);
+  }
+
+  /* Level 1: 5-Digit Wordle PIN + Bottom Numpad */
+  .w-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    max-width: 310px;
+    height: 100%;
+    max-height: 430px;
+  }
+
+  .w-history {
+    width: 100%;
+    flex: 1;
+    min-height: 85px;
+    max-height: 185px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .w-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .w-cell {
+    height: 34px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 800;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+  }
+
+  .w-cell.green { background: var(--green); border-color: var(--green); color: #000; }
+  .w-cell.orange { background: var(--orange); border-color: var(--orange); color: #000; }
+  .w-cell.red { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .w-slots {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .w-slot {
+    height: 42px;
+    border-radius: 8px;
+    border: 2px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .w-slot.filled {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 10px rgba(34, 197, 94, 0.15);
+  }
+
+  /* Level 2: 5x5 Lights Out */
+  .l2-grid { display: grid; grid-template-columns: repeat(5, 48px); gap: 6px; }
+  .l2-tile {
+    width: 48px; height: 48px; border-radius: 9px; border: 2px solid var(--border-strong);
+    background: var(--surface-alt); cursor: pointer; transition: all 0.15s;
+  }
+  .l2-tile.on { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 12px rgba(34, 197, 94, 0.5); }
+
+  /* Level 3: 4 Coupled Rings */
+  .l3-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .l3-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+  /* Level 4: 4x4 Coupled Vector Arrows */
+  .l4-grid { display: grid; grid-template-columns: repeat(4, 56px); gap: 7px; }
+  .l4-cell {
+    width: 56px; height: 56px; border-radius: 10px; border: 2px solid var(--border-strong);
+    background: var(--surface-alt); display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800; cursor: pointer; transition: all 0.16s; color: var(--text);
+  }
+  .l4-cell.aligned { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+
+  /* Level 5: 4x4 Sliding 15-Puzzle */
+  .l5-grid { display: grid; grid-template-columns: repeat(4, 56px); gap: 6px; background: var(--bg); padding: 8px; border-radius: 12px; border: 1px solid var(--border); }
+  .l5-tile {
+    width: 56px; height: 56px; border-radius: 9px; background: var(--surface-alt); border: 1px solid var(--border-strong);
+    font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: transform 0.1s; color: var(--text); font-family: inherit;
+  }
+  .l5-tile.empty { background: transparent; border: none; cursor: default; }
+  .l5-tile.correct { color: var(--green); border-color: var(--green); background: var(--green-soft); }
+
+  /* Level 6: 5-Pulse Syncopated Rhythm */
+  .l6-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .l6-lamp {
+    width: 88px; height: 88px; border-radius: 50%; background: var(--surface-alt);
+    border: 4px solid var(--border-strong); transition: all 0.08s;
+  }
+  .l6-lamp.lit { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 28px var(--primary); transform: scale(1.06); }
+  .l6-dots { display: flex; gap: 10px; }
+  .l6-dot { width: 13px; height: 13px; border-radius: 50%; background: var(--border-strong); }
+  .l6-dot.done { background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+  /* Level 7: 6x6 Laser Mirrors */
+  .l7-wrap { display: flex; align-items: center; gap: 8px; }
+  .l7-side { display: flex; flex-direction: column; gap: 4px; }
+  .l7-port {
+    width: 30px; height: 42px; border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 10px; border: 2px solid var(--border); background: var(--surface-alt); color: var(--text-muted);
+  }
+  .l7-port.src { background: var(--primary); border-color: var(--primary); color: #000; }
+  .l7-port.rcv.hit { background: var(--green); border-color: var(--green); color: #000; box-shadow: 0 0 10px var(--green); }
+
+  /* Level 8: 8-Module Dual Bus Load Balancer */
+  .l8-wrap { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 480px; }
+  .l8-buses { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .l8-bus {
+    background: var(--surface-alt); border: 2px solid var(--border); border-radius: 12px;
+    padding: 12px; min-height: 150px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .l8-sum { font-size: 24px; font-weight: 800; color: var(--primary); }
+  .l8-items { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
+  .l8-chip {
+    padding: 7px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-strong);
+    font-weight: 800; font-size: 14px; cursor: pointer; color: var(--text); font-family: inherit;
+  }
+  .l8-chip:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* Level 9: 6-Packet LIFO Stack Sorting */
+  .l9-wrap { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 500px; align-items: center; }
+  .l9-lanes { display: grid; grid-template-columns: 1fr 100px 1fr; gap: 10px; width: 100%; align-items: end; }
+  .l9-box {
+    background: var(--surface-alt); border: 2px solid var(--border); border-radius: 10px; padding: 8px;
+    min-height: 175px; display: flex; flex-direction: column-reverse; gap: 4px; align-items: center;
+  }
+  .l9-item {
+    width: 60px; height: 22px; border-radius: 5px; background: var(--primary); color: #000;
+    font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center;
+  }
+  .l9-target { display: flex; gap: 5px; align-items: center; }
+  .l9-tchip {
+    padding: 3px 9px; border-radius: 6px; background: var(--green-soft); color: var(--green);
+    font-weight: 800; font-size: 12px; border: 1px solid rgba(34, 197, 94, 0.45);
+  }
+
+  /* Level 10: 5-Layer XOR Sprite Overlay */
+  .l10-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .l10-top { display: flex; gap: 24px; align-items: center; }
+  .l10-mini { display: grid; grid-template-columns: repeat(5, 14px); gap: 2px; padding: 5px; background: var(--surface-alt); border-radius: 8px; border: 1px solid var(--border); }
+  .l10-px { width: 14px; height: 14px; border-radius: 3px; background: var(--border); }
+  .l10-px.on { background: var(--primary); box-shadow: 0 0 6px var(--primary); }
+  .l10-px.target-on { background: var(--green); box-shadow: 0 0 6px var(--green); }
+  .l10-layers { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .l10-layer-btn {
+    padding: 6px; border-radius: 9px; border: 2px solid var(--border); background: var(--surface-alt);
+    cursor: pointer; transition: all 0.14s;
+  }
+  .l10-layer-btn.active { border-color: var(--primary); background: var(--primary-soft); }
+
+  /* Level 11: 5-Bit DAC Voltage Adder */
+  .l11-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; max-width: 440px; }
+  .l11-meter {
+    display: flex; gap: 20px; background: var(--surface-alt); padding: 14px 24px; border-radius: 12px;
+    border: 1px solid var(--border); width: 100%; justify-content: space-around;
+  }
+  .l11-val { font-size: 26px; font-weight: 800; }
+  .l11-switches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: 100%; }
+  .l11-sw {
+    padding: 14px 4px; border-radius: 10px; border: 2px solid var(--border); background: var(--surface-alt);
+    font-weight: 800; font-size: 13px; cursor: pointer; text-align: center; color: var(--text); font-family: inherit;
+  }
+  .l11-sw.on { background: var(--primary); border-color: var(--primary); color: #000; box-shadow: 0 0 10px var(--primary); }
+
+  /* Level 12: 5x5 Knight's Tour (Goal 18) */
+  .l12-grid { display: grid; grid-template-columns: repeat(5, 48px); gap: 6px; }
+  .l12-cell {
+    width: 48px; height: 48px; border-radius: 9px; border: 2px solid var(--border);
+    background: var(--surface-alt); font-weight: 800; font-size: 12px; display: flex;
+    align-items: center; justify-content: center; cursor: pointer; transition: all 0.14s; color: var(--text); font-family: inherit;
+  }
+  .l12-cell.visited { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.45); color: var(--green); }
+  .l12-cell.current { background: var(--primary); border-color: var(--primary); color: #000; box-shadow: 0 0 10px var(--primary); }
+  .l12-cell.valid { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+
+  /* Level 13: 7x7 Radar Triangulation */
+  .l13-grid { display: grid; grid-template-columns: repeat(7, 38px); gap: 4px; }
+  .l13-cell {
+    width: 38px; height: 38px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--surface-alt); font-weight: 800; font-size: 13px; display: flex;
+    align-items: center; justify-content: center; cursor: pointer; color: var(--text); font-family: inherit;
+  }
+  .l13-cell.beacon { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); cursor: default; }
+  .l13-cell.miss { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.45); color: var(--red); }
+  .l13-cell.found { background: var(--green); border-color: var(--green); color: #000; box-shadow: 0 0 10px var(--green); }
+
+  /* Level 14: 3x3 Magic Sum Matrix + Numpad */
+  .l14-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .l14-matrix {
+    display: grid;
+    grid-template-columns: repeat(4, 46px);
+    gap: 6px;
+    align-items: center;
+  }
+  .l14-cell {
+    width: 46px; height: 46px; border-radius: 9px; border: 2px solid var(--border-strong);
+    background: var(--bg); color: var(--text); font-size: 18px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; font-family: inherit;
+  }
+  .l14-cell.selected {
+    border-color: var(--cyan);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+    color: var(--cyan);
+  }
+  .l14-cell.fixed {
+    background: var(--surface-alt);
+    border-color: var(--border);
+    color: var(--text-muted);
+    cursor: default;
+  }
+  .l14-target {
+    width: 46px; height: 46px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface-alt); color: var(--orange); font-size: 14px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .l14-target.ok {
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  /* Level 15: 3-Phase Omega Core Boss */
+  .l15-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 420px; }
+  .l15-steps { display: flex; gap: 8px; }
+  .l15-step { width: 36px; height: 6px; border-radius: 99px; background: var(--border); }
+  .l15-step.done { background: var(--green); box-shadow: 0 0 6px var(--green); }
+  .l15-step.active { background: var(--primary); box-shadow: 0 0 6px var(--primary); }
+  .l15-track {
+    width: 100%; height: 34px; background: var(--surface-alt); border: 2px solid var(--border);
+    border-radius: 10px; position: relative; overflow: hidden;
+  }
+  .l15-zone { position: absolute; top: 0; bottom: 0; background: var(--green-soft); border-left: 2px solid var(--green); border-right: 2px solid var(--green); }
+  .l15-cursor { position: absolute; top: 2px; bottom: 2px; width: 7px; border-radius: 4px; background: var(--primary); box-shadow: 0 0 8px var(--primary); }
+  .l15-sym-grid { display: grid; grid-template-columns: repeat(4, 46px); gap: 6px; }
+  .l15-scell {
+    width: 46px; height: 46px; border-radius: 9px; border: 2px solid var(--border);
+    background: var(--surface-alt); cursor: pointer;
+  }
+  .l15-scell.on { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 10px var(--primary); }
+
+  .l15-dec-display {
+    height: 40px;
+    min-width: 110px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 2px solid var(--primary);
+    background: var(--bg);
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.15em;
+  }
+
+  .win-banner {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .win-badge {
+    width: 64px; height: 64px; border-radius: 50%; background: var(--green-soft);
+    color: var(--green); font-size: 32px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 20px var(--green);
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>NET_ACCESS // v3.0</span>
+        <span class="brand-tag">HARDCORE</span>
+      </div>
+      <div class="controls">
+        <button class="btn-icon" id="btnReset">[RST]</button>
+      </div>
+    </div>
+    <div class="level-nav" id="levelNav"></div>
+  </div>
+
+  <div class="stage-card" id="stageCard">
+    <div class="stage-header">
+      <span class="stage-num" id="stageNum">01 / 15</span>
+      <span class="stage-status" id="stageStatus"></span>
+    </div>
+    <div class="stage-body" id="stageBody"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const TOTAL_LEVELS = 15;
+  let currentLevel = 0;
+  let maxUnlocked = 0; // Strict sequential lock: cannot skip ahead
+  let solved = new Array(TOTAL_LEVELS).fill(false);
+  let activeCleanup = null;
+  let activeKeyHandler = null;
+
+  const levelNav = document.getElementById('levelNav');
+  const stageCard = document.getElementById('stageCard');
+  const stageNum = document.getElementById('stageNum');
+  const stageStatus = document.getElementById('stageStatus');
+  const stageBody = document.getElementById('stageBody');
+  const btnReset = document.getElementById('btnReset');
+
+  // Web Audio API Synthesizer
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function beep(freq = 440, dur = 0.08, type = 'sine', vol = 0.05) {
+    try {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  function flashError() {
+    beep(165, 0.14, 'sawtooth', 0.06);
+    stageCard.classList.remove('flash-err');
+    void stageCard.offsetWidth;
+    stageCard.classList.add('flash-err');
+  }
+
+  function setKeyHandler(fn) {
+    if (activeKeyHandler) {
+      window.removeEventListener('keydown', activeKeyHandler);
+      activeKeyHandler = null;
+    }
+    if (fn) {
+      activeKeyHandler = (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        fn(e);
+      };
+      window.addEventListener('keydown', activeKeyHandler);
+    }
+  }
+
+  /**
+   * Reusable On-Screen Numpad + Physical Keyboard Binder
+   */
+  function createNumpad({ onDigit, onClear, onBackspace, onEnter }) {
+    const pad = document.createElement('div');
+    pad.className = 'numpad-grid';
+    const keyMap = {};
+
+    const layout = [
+      '1', '2', '3',
+      '4', '5', '6',
+      '7', '8', '9',
+      'CLR', '0', 'ENT'
+    ];
+
+    layout.forEach(label => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'np-key' +
+        (label === 'CLR' ? ' key-clr' : label === 'ENT' ? ' key-ent' : '');
+      btn.textContent = label;
+      keyMap[label] = btn;
+
+      btn.addEventListener('click', () => {
+        btn.blur();
+        if (label === 'CLR') onClear();
+        else if (label === 'ENT') onEnter();
+        else onDigit(parseInt(label, 10));
+      });
+
+      pad.appendChild(btn);
+    });
+
+    function pulseVisual(label) {
+      const el = keyMap[label];
+      if (!el) return;
+      el.classList.add('kb-active');
+      setTimeout(() => el.classList.remove('kb-active'), 110);
+    }
+
+    function handleKey(e) {
+      if (e.key >= '0' && e.key <= '9') {
+        e.preventDefault();
+        pulseVisual(e.key);
+        onDigit(parseInt(e.key, 10));
+      } else if (e.code && e.code.startsWith('Numpad') && e.code.length === 7) {
+        const d = e.code.slice(6);
+        if (d >= '0' && d <= '9') {
+          e.preventDefault();
+          pulseVisual(d);
+          onDigit(parseInt(d, 10));
+        }
+      } else if (e.key === 'Enter' || e.code === 'NumpadEnter') {
+        e.preventDefault();
+        pulseVisual('ENT');
+        onEnter();
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        pulseVisual('CLR');
+        if (onBackspace) onBackspace();
+        else onClear();
+      } else if (e.key === 'Delete' || e.key === 'Escape') {
+        e.preventDefault();
+        pulseVisual('CLR');
+        onClear();
+      }
+    }
+
+    return { element: pad, handleKey };
+  }
+
+  function renderNav() {
+    levelNav.innerHTML = '';
+    for (let i = 0; i < TOTAL_LEVELS; i++) {
+      const btn = document.createElement('button');
+      const isLocked = i > maxUnlocked;
+      btn.className = 'lvl-pill' +
+        (i === currentLevel ? ' active' : '') +
+        (solved[i] ? ' solved' : '') +
+        (isLocked ? ' locked' : '');
+      btn.textContent = isLocked ? '×' : String(i + 1).padStart(2, '0');
+      btn.disabled = isLocked;
+      btn.onclick = () => {
+        if (i <= maxUnlocked) loadLevel(i);
+        else flashError();
+      };
+      levelNav.appendChild(btn);
+    }
+  }
+
+  function completeLevel() {
+    if (solved[currentLevel]) return;
+    solved[currentLevel] = true;
+    if (currentLevel + 1 > maxUnlocked && currentLevel + 1 < TOTAL_LEVELS) {
+      maxUnlocked = currentLevel + 1;
+    }
+    stageStatus.classList.add('ok');
+    setKeyHandler(null);
+    beep(523.25, 0.1);
+    setTimeout(() => beep(659.25, 0.16), 95);
+    renderNav();
+
+    setTimeout(() => {
+      if (currentLevel < TOTAL_LEVELS - 1) {
+        loadLevel(currentLevel + 1);
+      } else {
+        showVictory();
+      }
+    }, 700);
+  }
+
+  function showVictory() {
+    if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+    setKeyHandler(null);
+    stageNum.textContent = '15 / 15';
+    stageBody.innerHTML = `
+      <div class="win-banner">
+        <div class="win-badge">✓</div>
+        <h2>CORE BREACH COMPLETE</h2>
+        <button class="btn-primary" id="restartAll">[REBOOT]</button>
+      </div>
+    `;
+    document.getElementById('restartAll').onclick = () => {
+      solved.fill(false);
+      maxUnlocked = 0;
+      loadLevel(0);
+    };
+  }
+
+  btnReset.onclick = () => {
+    beep(300, 0.06);
+    loadLevel(currentLevel);
+  };
+
+  function loadLevel(idx) {
+    if (idx > maxUnlocked) return;
+    if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+    setKeyHandler(null);
+    currentLevel = idx;
+    stageNum.textContent = `${String(idx + 1).padStart(2, '0')} / ${TOTAL_LEVELS}`;
+    stageStatus.classList.toggle('ok', solved[idx]);
+    renderNav();
+    stageBody.innerHTML = '';
+    levels[idx](stageBody);
+  }
+
+  const levels = [
+    // 1. 5-Digit Wordle PIN (Green = exact, Orange = wrong place, Red = absent) + Numpad & Keyboard
+    (root) => {
+      const LEN = 5;
+      const secret = Array.from({ length: LEN }, () => Math.floor(Math.random() * 10));
+      let buffer = [];
+
+      const wrap = document.createElement('div');
+      wrap.className = 'w-wrap';
+
+      const histEl = document.createElement('div');
+      histEl.className = 'w-history';
+
+      const slotsRow = document.createElement('div');
+      slotsRow.className = 'w-slots';
+      const slotEls = Array.from({ length: LEN }, () => {
+        const s = document.createElement('div');
+        s.className = 'w-slot';
+        s.textContent = '_';
+        slotsRow.appendChild(s);
+        return s;
+      });
+
+      function updateSlots() {
+        slotEls.forEach((el, i) => {
+          const has = buffer[i] !== undefined;
+          el.textContent = has ? buffer[i] : '_';
+          el.classList.toggle('filled', has);
+        });
+      }
+
+      function evaluateGuess() {
+        if (buffer.length < LEN) {
+          flashError();
+          return;
+        }
+        const guess = [...buffer];
+        const res = new Array(LEN).fill('red');
+        const secretUsed = new Array(LEN).fill(false);
+        const guessUsed = new Array(LEN).fill(false);
+
+        for (let i = 0; i < LEN; i++) {
+          if (guess[i] === secret[i]) {
+            res[i] = 'green';
+            secretUsed[i] = true;
+            guessUsed[i] = true;
+          }
+        }
+        for (let i = 0; i < LEN; i++) {
+          if (guessUsed[i]) continue;
+          for (let j = 0; j < LEN; j++) {
+            if (!secretUsed[j] && guess[i] === secret[j]) {
+              res[i] = 'orange';
+              secretUsed[j] = true;
+              break;
+            }
+          }
+        }
+
+        const row = document.createElement('div');
+        row.className = 'w-row';
+        guess.forEach((d, i) => {
+          const cell = document.createElement('div');
+          cell.className = 'w-cell ' + res[i];
+          cell.textContent = d;
+          row.appendChild(cell);
+        });
+        histEl.appendChild(row);
+        histEl.scrollTop = histEl.scrollHeight;
+
+        buffer = [];
+        updateSlots();
+
+        if (res.every(c => c === 'green')) {
+          completeLevel();
+        } else {
+          beep(240, 0.08);
+        }
+      }
+
+      const numpad = createNumpad({
+        onDigit: (d) => {
+          if (buffer.length >= LEN) return;
+          buffer.push(d);
+          beep(420 + d * 30, 0.05);
+          updateSlots();
+        },
+        onBackspace: () => {
+          if (buffer.length > 0) {
+            buffer.pop();
+            beep(320, 0.04);
+            updateSlots();
+          }
+        },
+        onClear: () => {
+          buffer = [];
+          beep(300, 0.04);
+          updateSlots();
+        },
+        onEnter: evaluateGuess
+      });
+
+      setKeyHandler(numpad.handleKey);
+      wrap.append(histEl, slotsRow, numpad.element);
+      root.appendChild(wrap);
+    },
+
+    // 2. 5x5 Lights Out (100% Solvable: generated by reverse toggles from solved all-true state)
+    (root) => {
+      const SIZE = 5;
+      const grid = new Array(SIZE * SIZE).fill(true);
+      function toggle(idx) {
+        const r = Math.floor(idx / SIZE), c = idx % SIZE;
+        [[r, c], [r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].forEach(([nr, nc]) => {
+          if (nr >= 0 && nr < SIZE && nc >= 0 && nc < SIZE) {
+            grid[nr * SIZE + nc] = !grid[nr * SIZE + nc];
+          }
+        });
+      }
+      // Reverse scramble with 9 distinct clicks
+      const picks = new Set();
+      while (picks.size < 9) picks.add(Math.floor(Math.random() * 25));
+      picks.forEach(idx => toggle(idx));
+      if (grid.every(Boolean)) toggle(12);
+
+      const box = document.createElement('div');
+      box.className = 'l2-grid';
+      const tiles = grid.map((_, i) => {
+        const t = document.createElement('button');
+        t.className = 'l2-tile';
+        t.onclick = () => {
+          toggle(i);
+          beep(440, 0.05);
+          update();
+          if (grid.every(Boolean)) completeLevel();
+        };
+        box.appendChild(t);
+        return t;
+      });
+      function update() {
+        tiles.forEach((t, i) => t.classList.toggle('on', grid[i]));
+      }
+      update();
+      root.appendChild(box);
+    },
+
+    // 3. 4 Coupled Concentric Gear Rings (Reverse generated from 0,0,0,0)
+    (root) => {
+      const angles = [0, 0, 0, 0];
+      function stepRing(i, dir = 1) {
+        angles[i] = (angles[i] + dir + 8) % 8;
+        if (i === 0) angles[1] = (angles[1] + dir + 8) % 8;
+        if (i === 1) angles[2] = (angles[2] - dir + 8) % 8;
+        if (i === 2) angles[3] = (angles[3] + dir + 8) % 8;
+        if (i === 3) angles[0] = (angles[0] - dir + 8) % 8;
+      }
+      for (let k = 0; k < 10; k++) stepRing(Math.floor(Math.random() * 4), 1);
+      if (angles.every(a => a === 0)) stepRing(0, 1);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 236;
+      canvas.height = 236;
+      const ctx = canvas.getContext('2d');
+
+      function draw() {
+        ctx.clearRect(0, 0, 236, 236);
+        const cx = 118, cy = 118;
+        ctx.fillStyle = angles.every(a => a % 8 === 0) ? '#22c55e' : '#38bdf8';
+        ctx.beginPath();
+        ctx.moveTo(cx, 4);
+        ctx.lineTo(cx - 7, 16);
+        ctx.lineTo(cx + 7, 16);
+        ctx.fill();
+
+        const radii = [96, 75, 54, 33];
+        radii.forEach((r, idx) => {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.strokeStyle = '#2a374e';
+          ctx.lineWidth = 11;
+          ctx.stroke();
+
+          const step = (Math.PI * 2) / 8;
+          const a = -Math.PI / 2 + (angles[idx] % 8) * step;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, a - 0.24, a + 0.24);
+          ctx.strokeStyle = (angles[idx] % 8 === 0) ? '#22c55e' : '#38bdf8';
+          ctx.lineWidth = 11;
+          ctx.stroke();
+        });
+      }
+
+      const btns = document.createElement('div');
+      btns.className = 'l3-btns';
+      const ringBtns = [0, 1, 2, 3].map(i => {
+        const b = document.createElement('button');
+        b.className = 'btn-secondary';
+        b.textContent = `[0${i + 1}]`;
+        b.onclick = () => {
+          stepRing(i, 1);
+          beep(380 + i * 55, 0.05);
+          draw();
+          if (angles.every(a => a % 8 === 0)) completeLevel();
+        };
+        btns.appendChild(b);
+        return b;
+      });
+
+      setKeyHandler((e) => {
+        if (e.key >= '1' && e.key <= '4') {
+          const idx = parseInt(e.key, 10) - 1;
+          ringBtns[idx].classList.add('kb-active');
+          setTimeout(() => ringBtns[idx].classList.remove('kb-active'), 110);
+          ringBtns[idx].click();
+        }
+      });
+
+      const wrap = document.createElement('div');
+      wrap.className = 'l3-wrap';
+      wrap.append(canvas, btns);
+      draw();
+      root.appendChild(wrap);
+    },
+
+    // 4. 4x4 Coupled Vector Arrows (Reverse generated from all-UP state)
+    (root) => {
+      const dirs = ['↑', '→', '↓', '←'];
+      const state = new Array(16).fill(0);
+
+      function rot(idx, delta) {
+        const pair = 15 - idx;
+        state[idx] = (state[idx] + delta + 4) % 4;
+        state[pair] = (state[pair] - delta + 4) % 4;
+      }
+      for (let i = 0; i < 12; i++) rot(Math.floor(Math.random() * 16), 1);
+      if (state.every(v => v === 0)) rot(0, 1);
+
+      const grid = document.createElement('div');
+      grid.className = 'l4-grid';
+      const cells = state.map((_, i) => {
+        const c = document.createElement('button');
+        c.className = 'l4-cell';
+        c.onclick = () => {
+          rot(i, 1);
+          beep(420, 0.05);
+          update();
+          if (state.every(v => v === 0)) completeLevel();
+        };
+        grid.appendChild(c);
+        return c;
+      });
+      function update() {
+        cells.forEach((c, i) => {
+          c.textContent = dirs[state[i]];
+          c.classList.toggle('aligned', state[i] === 0);
+        });
+      }
+      update();
+      root.appendChild(grid);
+    },
+
+    // 5. 4x4 Sliding 15-Puzzle (Scrambled by 80 valid moves from solved state -> 100% Solvable)
+    (root) => {
+      let board = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0];
+      function neighbors(idx) {
+        const r = Math.floor(idx / 4), c = idx % 4, res = [];
+        if (r > 0) res.push(idx - 4);
+        if (r < 3) res.push(idx + 4);
+        if (c > 0) res.push(idx - 1);
+        if (c < 3) res.push(idx + 1);
+        return res;
+      }
+      let prevZ = -1;
+      for (let k = 0; k < 80; k++) {
+        const z = board.indexOf(0);
+        const nb = neighbors(z).filter(n => n !== prevZ);
+        const pick = nb[Math.floor(Math.random() * nb.length)];
+        prevZ = z;
+        [board[z], board[pick]] = [board[pick], board[z]];
+      }
+      if (board.every((v, i) => v === (i === 15 ? 0 : i + 1))) {
+        [board[14], board[15]] = [board[15], board[14]];
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'l5-grid';
+
+      function slideAt(idx) {
+        const z = board.indexOf(0);
+        if (neighbors(z).includes(idx)) {
+          [board[z], board[idx]] = [board[idx], board[z]];
+          beep(480, 0.04);
+          render();
+          if (board.every((v, i) => v === (i === 15 ? 0 : i + 1))) completeLevel();
+        }
+      }
+
+      function render() {
+        grid.innerHTML = '';
+        board.forEach((val, idx) => {
+          const tile = document.createElement('button');
+          tile.className = 'l5-tile' + (val === 0 ? ' empty' : '') + (val !== 0 && val === idx + 1 ? ' correct' : '');
+          tile.textContent = val === 0 ? '' : val;
+          if (val !== 0) tile.onclick = () => slideAt(idx);
+          grid.appendChild(tile);
+        });
+      }
+
+      setKeyHandler((e) => {
+        const z = board.indexOf(0);
+        const r = Math.floor(z / 4), c = z % 4;
+        if (e.key === 'ArrowUp' && r < 3) { e.preventDefault(); slideAt(z + 4); }
+        else if (e.key === 'ArrowDown' && r > 0) { e.preventDefault(); slideAt(z - 4); }
+        else if (e.key === 'ArrowLeft' && c < 3) { e.preventDefault(); slideAt(z + 1); }
+        else if (e.key === 'ArrowRight' && c > 0) { e.preventDefault(); slideAt(z - 1); }
+      });
+
+      render();
+      root.appendChild(grid);
+    },
+
+    // 6. 5-Pulse Syncopated Rhythm Decoder
+    (root) => {
+      const pattern = [0, 300, 600, 1150, 1500];
+      let userTaps = [];
+      let playing = false;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'l6-wrap';
+
+      const lamp = document.createElement('div');
+      lamp.className = 'l6-lamp';
+
+      const dots = document.createElement('div');
+      dots.className = 'l6-dots';
+      const dotEls = pattern.map(() => {
+        const d = document.createElement('div');
+        d.className = 'l6-dot';
+        dots.appendChild(d);
+        return d;
+      });
+
+      const row = document.createElement('div');
+      row.style.display = 'flex';
+      row.style.gap = '10px';
+
+      const playBtn = document.createElement('button');
+      playBtn.className = 'btn-secondary';
+      playBtn.textContent = '[▶]';
+      playBtn.onclick = () => {
+        if (playing) return;
+        playing = true;
+        userTaps = [];
+        dotEls.forEach(d => d.classList.remove('done'));
+        pattern.forEach((t, idx) => {
+          setTimeout(() => {
+            lamp.classList.add('lit');
+            beep(540, 0.09);
+            setTimeout(() => lamp.classList.remove('lit'), 130);
+            if (idx === pattern.length - 1) playing = false;
+          }, t);
+        });
+      };
+
+      const tapBtn = document.createElement('button');
+      tapBtn.className = 'btn-primary';
+      tapBtn.textContent = '[TAP]';
+
+      function handleTap() {
+        if (playing) return;
+        lamp.classList.add('lit');
+        beep(540, 0.09);
+        setTimeout(() => lamp.classList.remove('lit'), 110);
+
+        const now = performance.now();
+        if (userTaps.length === 0) {
+          userTaps.push(0);
+          dotEls[0].classList.add('done');
+          tapBtn._t0 = now;
+        } else {
+          const dt = now - tapBtn._t0;
+          const idx = userTaps.length;
+          if (Math.abs(dt - pattern[idx]) < 210) {
+            userTaps.push(dt);
+            dotEls[idx].classList.add('done');
+            if (userTaps.length === pattern.length) completeLevel();
+          } else {
+            userTaps = [];
+            dotEls.forEach(d => d.classList.remove('done'));
+            flashError();
+          }
+        }
+      }
+
+      tapBtn.onclick = handleTap;
+
+      setKeyHandler((e) => {
+        if (e.code === 'Space' || e.key === 'Enter') {
+          e.preventDefault();
+          tapBtn.classList.add('kb-active');
+          setTimeout(() => tapBtn.classList.remove('kb-active'), 100);
+          handleTap();
+        } else if (e.key === 'r' || e.key === 'R') {
+          playBtn.click();
+        }
+      });
+
+      row.append(playBtn, tapBtn);
+      wrap.append(lamp, dots, row);
+      root.appendChild(wrap);
+      setTimeout(() => playBtn.click(), 300);
+    },
+
+    // 7. 6x6 Optic Laser & Mirrors (Constructively generated non-intersecting path -> 100% Solvable)
+    (root) => {
+      const N = 6;
+      let startRow, endRow, grid;
+
+      function generate() {
+        while (true) {
+          startRow = Math.floor(Math.random() * N);
+          const visited = Array.from({ length: N }, () => Array(N).fill(false));
+          let r = startRow, c = 0, dr = 0, dc = 1;
+
+          let ok = true;
+          const steps = [];
+          while (c < N) {
+            visited[r][c] = true;
+            steps.push({ r, c, inDr: dr, inDc: dc });
+            if (c === N - 1) {
+              endRow = r;
+              steps[steps.length - 1].outDr = 0;
+              steps[steps.length - 1].outDc = 1;
+              break;
+            }
+            const choices = [];
+            if (r + dr >= 0 && r + dr < N && c + dc >= 0 && c + dc < N && !visited[r + dr][c + dc]) {
+              choices.push([dr, dc]);
+            }
+            if (dr === 0) {
+              if (r > 0 && !visited[r - 1][c]) choices.push([-1, 0]);
+              if (r < N - 1 && !visited[r + 1][c]) choices.push([1, 0]);
+            } else {
+              if (c + 1 < N && !visited[r][c + 1]) choices.push([0, 1]);
+            }
+            if (choices.length === 0) { ok = false; break; }
+            const [ndr, ndc] = choices[Math.floor(Math.random() * choices.length)];
+            steps[steps.length - 1].outDr = ndr;
+            steps[steps.length - 1].outDc = ndc;
+            dr = ndr; dc = ndc;
+            r += dr; c += dc;
+          }
+
+          if (!ok || steps.length < 8) continue;
+
+          grid = Array.from({ length: N }, () => Array.from({ length: N }, () => ({ type: 'empty', state: 0 })));
+          let mirrorCount = 0;
+
+          steps.forEach(s => {
+            if (s.inDr === s.outDr && s.inDc === s.outDc) {
+              grid[s.r][s.c] = { type: 'path', state: 0 };
+            } else {
+              const isSlash = (s.inDc === 1 && s.outDr === -1) || (s.inDr === -1 && s.outDc === 1) ||
+                              (s.inDc === -1 && s.outDr === 1) || (s.inDr === 1 && s.outDc === -1);
+              grid[s.r][s.c] = { type: 'mirror', state: isSlash ? 0 : 1 };
+              mirrorCount++;
+            }
+          });
+
+          if (mirrorCount < 4) continue;
+
+          for (let i = 0; i < N; i++) {
+            for (let j = 0; j < N; j++) {
+              if (grid[i][j].type === 'empty') {
+                const rnd = Math.random();
+                if (rnd < 0.35) grid[i][j] = { type: 'block', state: 0 };
+                else if (rnd < 0.8) grid[i][j] = { type: 'mirror', state: Math.random() < 0.5 ? 0 : 1 };
+              }
+            }
+          }
+
+          for (let i = 0; i < N; i++) {
+            for (let j = 0; j < N; j++) {
+              if (grid[i][j].type === 'mirror' && Math.random() < 0.75) {
+                grid[i][j].state ^= 1;
+              }
+            }
+          }
+          break;
+        }
+      }
+
+      generate();
+
+      const wrap = document.createElement('div');
+      wrap.className = 'l7-wrap';
+
+      const leftSide = document.createElement('div');
+      leftSide.className = 'l7-side';
+      for (let r = 0; r < N; r++) {
+        const p = document.createElement('div');
+        p.className = 'l7-port' + (r === startRow ? ' src' : '');
+        p.textContent = r === startRow ? 'IN' : '';
+        leftSide.appendChild(p);
+      }
+
+      const canvas = document.createElement('canvas');
+      const CELL = 44;
+      canvas.width = N * CELL;
+      canvas.height = N * CELL;
+      canvas.style.borderRadius = '10px';
+      canvas.style.border = '2px solid #2a374e';
+      canvas.style.background = '#070a12';
+      canvas.style.cursor = 'pointer';
+      const ctx = canvas.getContext('2d');
+
+      const rightSide = document.createElement('div');
+      rightSide.className = 'l7-side';
+      const rcvPorts = [];
+      for (let r = 0; r < N; r++) {
+        const p = document.createElement('div');
+        p.className = 'l7-port' + (r === endRow ? ' rcv' : '');
+        p.textContent = r === endRow ? 'OUT' : '';
+        rightSide.appendChild(p);
+        rcvPorts.push(p);
+      }
+
+      function traceAndDraw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let r = 0; r < N; r++) {
+          for (let c = 0; c < N; c++) {
+            const x = c * CELL, y = r * CELL;
+            ctx.strokeStyle = '#182235';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x, y, CELL, CELL);
+
+            const cell = grid[r][c];
+            if (cell.type === 'block') {
+              ctx.fillStyle = '#2a374e';
+              ctx.beginPath();
+              ctx.roundRect(x + 8, y + 8, CELL - 16, CELL - 16, 5);
+              ctx.fill();
+            } else if (cell.type === 'mirror') {
+              ctx.strokeStyle = '#38bdf8';
+              ctx.lineWidth = 3.5;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              if (cell.state === 0) {
+                ctx.moveTo(x + 10, y + CELL - 10);
+                ctx.lineTo(x + CELL - 10, y + 10);
+              } else {
+                ctx.moveTo(x + 10, y + 10);
+                ctx.lineTo(x + CELL - 10, y + CELL - 10);
+              }
+              ctx.stroke();
+            }
+          }
+        }
+
+        let r = startRow, c = 0, dr = 0, dc = 1;
+        const pts = [{ x: 0, y: startRow * CELL + CELL / 2 }];
+        let hitTarget = false;
+        let guard = 0;
+
+        while (guard++ < 60) {
+          if (r < 0 || r >= N || c < 0 || c >= N) break;
+          const cx = c * CELL + CELL / 2;
+          const cy = r * CELL + CELL / 2;
+          const cell = grid[r][c];
+
+          if (cell.type === 'block') {
+            pts.push({ x: cx - dc * (CELL / 2 - 7), y: cy - dr * (CELL / 2 - 7) });
+            break;
+          }
+
+          pts.push({ x: cx, y: cy });
+
+          if (cell.type === 'mirror') {
+            if (cell.state === 0) {
+              const tmp = dr; dr = -dc; dc = -tmp;
+            } else {
+              const tmp = dr; dr = dc; dc = tmp;
+            }
+          }
+
+          if (c === N - 1 && dc === 1 && r === endRow) {
+            pts.push({ x: N * CELL, y: cy });
+            hitTarget = true;
+            break;
+          }
+
+          if ((r === 0 && dr === -1) || (r === N - 1 && dr === 1) || (c === 0 && dc === -1) || (c === N - 1 && dc === 1)) {
+            pts.push({ x: cx + dc * (CELL / 2), y: cy + dr * (CELL / 2) });
+            break;
+          }
+
+          r += dr; c += dc;
+        }
+
+        ctx.strokeStyle = hitTarget ? '#22c55e' : '#ef4444';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        ctx.stroke();
+
+        rcvPorts[endRow].classList.toggle('hit', hitTarget);
+        if (hitTarget) completeLevel();
+      }
+
+      canvas.onclick = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const c = Math.floor((e.clientX - rect.left) / CELL);
+        const r = Math.floor((e.clientY - rect.top) / CELL);
+        if (r >= 0 && r < N && c >= 0 && c < N && grid[r][c].type === 'mirror') {
+          grid[r][c].state ^= 1;
+          beep(500, 0.05);
+          traceAndDraw();
+        }
+      };
+
+      wrap.append(leftSide, canvas, rightSide);
+      root.appendChild(wrap);
+      traceAndDraw();
+    },
+
+    // 8. 8-Module Dual Bus Load Balancer (Guaranteed Equal Partition)
+    (root) => {
+      const half = 20 + Math.floor(Math.random() * 8);
+      function split4(total) {
+        const a = 2 + Math.floor(Math.random() * 4);
+        const b = 3 + Math.floor(Math.random() * 4);
+        const c = 4 + Math.floor(Math.random() * 4);
+        const d = total - a - b - c;
+        return [a, b, c, d];
+      }
+      const g1 = split4(half);
+      const g2 = split4(half);
+
+      const items = [...g1, ...g2].map((w, id) => ({ id, w, side: id % 2 }));
+      if (items.filter(x => x.side === 0).reduce((s, x) => s + x.w, 0) === half) {
+        items[0].side ^= 1;
+      }
+
+      const wrap = document.createElement('div');
+      wrap.className = 'l8-wrap';
+      const buses = document.createElement('div');
+      buses.className = 'l8-buses';
+
+      function toggleItem(idx) {
+        if (!items[idx]) return;
+        items[idx].side ^= 1;
+        beep(440, 0.05);
+        render();
+      }
+
+      function render() {
+        buses.innerHTML = '';
+        const sums = [0, 0];
+        [0, 1].forEach(side => {
+          const box = document.createElement('div');
+          box.className = 'l8-bus';
+          const list = items.filter(x => x.side === side);
+          sums[side] = list.reduce((s, x) => s + x.w, 0);
+
+          const sumEl = document.createElement('div');
+          sumEl.className = 'l8-sum';
+          sumEl.textContent = sums[side];
+
+          const chipWrap = document.createElement('div');
+          chipWrap.className = 'l8-items';
+          list.forEach(item => {
+            const chip = document.createElement('button');
+            chip.className = 'l8-chip';
+            chip.textContent = item.w;
+            chip.onclick = () => toggleItem(item.id);
+            chipWrap.appendChild(chip);
+          });
+
+          box.append(sumEl, chipWrap);
+          buses.appendChild(box);
+        });
+
+        if (sums[0] === sums[1] && sums[0] > 0) completeLevel();
+      }
+
+      setKeyHandler((e) => {
+        if (e.key >= '1' && e.key <= '8') {
+          toggleItem(parseInt(e.key, 10) - 1);
+        }
+      });
+
+      wrap.appendChild(buses);
+      root.appendChild(wrap);
+      render();
+    },
+
+    // 9. 6-Packet LIFO Stack Sorting (100% Solvable stack-sortable permutation)
+    (root) => {
+      // Generate a guaranteed stack-sortable input for target [1,2,3,4,5,6]
+      const target = [1, 2, 3, 4, 5, 6];
+      let input = [3, 2, 1, 5, 4, 6];
+      let stack = [];
+      let output = [];
+
+      const wrap = document.createElement('div');
+      wrap.className = 'l9-wrap';
+
+      const targetRow = document.createElement('div');
+      targetRow.className = 'l9-target';
+      target.forEach(v => {
+        const c = document.createElement('span');
+        c.className = 'l9-tchip';
+        c.textContent = v;
+        targetRow.appendChild(c);
+      });
+
+      const lanes = document.createElement('div');
+      lanes.className = 'l9-lanes';
+
+      const inBox = document.createElement('div');
+      inBox.className = 'l9-box';
+      const stBox = document.createElement('div');
+      stBox.className = 'l9-box';
+      const outBox = document.createElement('div');
+      outBox.className = 'l9-box';
+      lanes.append(inBox, stBox, outBox);
+
+      const btns = document.createElement('div');
+      btns.style.display = 'flex';
+      btns.style.gap = '10px';
+
+      function doPush() {
+        if (input.length === 0) { flashError(); return; }
+        stack.push(input.shift());
+        beep(420, 0.05);
+        render();
+      }
+
+      function doPop() {
+        if (stack.length === 0) { flashError(); return; }
+        output.push(stack.pop());
+        beep(520, 0.05);
+        render();
+        if (output.length === target.length && output.every((v, i) => v === target[i])) {
+          completeLevel();
+        }
+      }
+
+      const pushBtn = document.createElement('button');
+      pushBtn.className = 'btn-secondary';
+      pushBtn.textContent = '[1] IN → STK';
+      pushBtn.onclick = doPush;
+
+      const popBtn = document.createElement('button');
+      popBtn.className = 'btn-primary';
+      popBtn.textContent = '[2] STK → OUT';
+      popBtn.onclick = doPop;
+
+      setKeyHandler((e) => {
+        if (e.key === '1' || e.key === 'ArrowDown') doPush();
+        else if (e.key === '2' || e.key === 'Enter' || e.key === 'ArrowRight') doPop();
+      });
+
+      function fillBox(el, arr) {
+        el.innerHTML = '';
+        arr.forEach(v => {
+          const d = document.createElement('div');
+          d.className = 'l9-item';
+          d.textContent = v;
+          el.appendChild(d);
+        });
+      }
+
+      function render() {
+        fillBox(inBox, [...input].reverse());
+        fillBox(stBox, stack);
+        fillBox(outBox, output);
+      }
+
+      btns.append(pushBtn, popBtn);
+      wrap.append(targetRow, lanes, btns);
+      root.appendChild(wrap);
+      render();
+    },
+
+    // 10. 5-Layer XOR Sprite Overlay (Constructed from exact XOR subset -> 100% Solvable)
+    (root) => {
+      const masks = Array.from({ length: 5 }, () =>
+        Array.from({ length: 25 }, () => (Math.random() < 0.42 ? 1 : 0))
+      );
+      const sol = [1, 0, 1, 1, 0];
+      // Shuffle solution mask indices
+      for (let i = sol.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [sol[i], sol[j]] = [sol[j], sol[i]];
+      }
+      const target = new Array(25).fill(0);
+      sol.forEach((use, m) => {
+        if (use) masks[m].forEach((bit, i) => (target[i] ^= bit));
+      });
+      const active = [0, 0, 0, 0, 0];
+
+      const wrap = document.createElement('div');
+      wrap.className = 'l10-wrap';
+      const top = document.createElement('div');
+      top.className = 'l10-top';
+
+      function makeMini(arr, cls = 'on') {
+        const g = document.createElement('div');
+        g.className = 'l10-mini';
+        arr.forEach(b => {
+          const px = document.createElement('div');
+          px.className = 'l10-px' + (b ? ' ' + cls : '');
+          g.appendChild(px);
+        });
+        return g;
+      }
+
+      const curBox = document.createElement('div');
+      const tgtBox = makeMini(target, 'target-on');
+      top.append(curBox, tgtBox);
+
+      const layerRow = document.createElement('div');
+      layerRow.className = 'l10-layers';
+      const layerBtns = masks.map((m, idx) => {
+        const b = document.createElement('button');
+        b.className = 'l10-layer-btn';
+        b.appendChild(makeMini(m, 'on'));
+        b.onclick = () => toggleLayer(idx);
+        layerRow.appendChild(b);
+        return b;
+      });
+
+      function toggleLayer(idx) {
+        active[idx] ^= 1;
+        layerBtns[idx].classList.toggle('active', active[idx] === 1);
+        beep(450, 0.05);
+        update();
+      }
+
+      function update() {
+        const cur = new Array(25).fill(0);
+        active.forEach((use, m) => {
+          if (use) masks[m].forEach((bit, i) => (cur[i] ^= bit));
+        });
+        curBox.innerHTML = '';
+        curBox.appendChild(makeMini(cur, 'on'));
+        if (cur.every((b, i) => b === target[i])) completeLevel();
+      }
+
+      setKeyHandler((e) => {
+        if (e.key >= '1' && e.key <= '5') {
+          toggleLayer(parseInt(e.key, 10) - 1);
+        }
+      });
+
+      wrap.append(top, layerRow);
+      root.appendChild(wrap);
+      update();
+    },
+
+    // 11. 5-Bit DAC Voltage Bridge (1..31V)
+    (root) => {
+      const weights = [16, 8, 4, 2, 1];
+      const target = 9 + Math.floor(Math.random() * 22);
+      const state = [0, 0, 0, 0, 0];
+
+      const wrap = document.createElement('div');
+      wrap.className = 'l11-wrap';
+
+      const meter = document.createElement('div');
+      meter.className = 'l11-meter';
+      const curEl = document.createElement('div');
+      curEl.className = 'l11-val';
+      curEl.style.color = '#22c55e';
+      const tgtEl = document.createElement('div');
+      tgtEl.className = 'l11-val';
+      tgtEl.style.color = '#38bdf8';
+      tgtEl.textContent = `${target}V`;
+      meter.append(curEl, tgtEl);
+
+      const swRow = document.createElement('div');
+      swRow.className = 'l11-switches';
+      const swBtns = weights.map((w, i) => {
+        const b = document.createElement('button');
+        b.className = 'l11-sw';
+        b.textContent = `+${w}V`;
+        b.onclick = () => toggleRail(i);
+        swRow.appendChild(b);
+        return b;
+      });
+
+      function toggleRail(i) {
+        state[i] ^= 1;
+        swBtns[i].classList.toggle('on', state[i] === 1);
+        beep(380 + weights[i] * 12, 0.05);
+        update();
+      }
+
+      function update() {
+        const sum = state.reduce((s, on, i) => s + (on ? weights[i] : 0), 0);
+        curEl.textContent = `${sum}V`;
+        if (sum === target) completeLevel();
+      }
+
+      setKeyHandler((e) => {
+        if (e.key >= '1' && e.key <= '5') {
+          toggleRail(parseInt(e.key, 10) - 1);
+        }
+      });
+
+      wrap.append(meter, swRow);
+      root.appendChild(wrap);
+      update();
+    },
+
+    // 12. 5x5 Knight's Tour (Goal 18 nodes - 25x25 board always has full 25-node Hamiltonian tour)
+    (root) => {
+      const GOAL = 18;
+      let path = [0];
+
+      function isKnight(a, b) {
+        const r1 = Math.floor(a / 5), c1 = a % 5;
+        const r2 = Math.floor(b / 5), c2 = b % 5;
+        const dr = Math.abs(r1 - r2), dc = Math.abs(c1 - c2);
+        return (dr === 2 && dc === 1) || (dr === 1 && dc === 2);
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'l12-grid';
+
+      function undoStep() {
+        if (path.length > 1) {
+          path.pop();
+          beep(320, 0.05);
+          render();
+        }
+      }
+
+      function render() {
+        grid.innerHTML = '';
+        const cur = path[path.length - 1];
+        for (let i = 0; i < 25; i++) {
+          const cell = document.createElement('button');
+          const vIdx = path.indexOf(i);
+          const valid = vIdx === -1 && isKnight(cur, i);
+          cell.className = 'l12-cell' +
+            (i === cur ? ' current' : vIdx !== -1 ? ' visited' : valid ? ' valid' : '');
+          cell.textContent = i === cur ? `${path.length}/${GOAL}` : vIdx !== -1 ? vIdx + 1 : '';
+          cell.onclick = () => {
+            if (valid) {
+              path.push(i);
+              beep(420 + path.length * 18, 0.05);
+              render();
+              if (path.length >= GOAL) completeLevel();
+            } else if (i === cur) {
+              undoStep();
+            }
+          };
+          grid.appendChild(cell);
+        }
+      }
+
+      setKeyHandler((e) => {
+        if (e.key === 'Backspace') {
+          e.preventDefault();
+          undoStep();
+        }
+      });
+
+      render();
+      root.appendChild(grid);
+    },
+
+    // 13. 7x7 Radar Triangulation (4 Corner Beacons)
+    (root) => {
+      const N = 7;
+      const beacons = [0, 6, 42, 48];
+      let target;
+      do {
+        target = Math.floor(Math.random() * 49);
+      } while (beacons.includes(target));
+
+      function dist(a, b) {
+        return Math.abs(Math.floor(a / N) - Math.floor(b / N)) + Math.abs((a % N) - (b % N));
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'l13-grid';
+      for (let i = 0; i < 49; i++) {
+        const cell = document.createElement('button');
+        cell.className = 'l13-cell';
+        if (beacons.includes(i)) {
+          cell.classList.add('beacon');
+          cell.textContent = dist(i, target);
+        } else {
+          cell.onclick = () => {
+            if (i === target) {
+              cell.classList.add('found');
+              cell.textContent = '✓';
+              completeLevel();
+            } else {
+              cell.classList.add('miss');
+              cell.textContent = dist(i, target);
+              beep(240, 0.06);
+            }
+          };
+        }
+        grid.appendChild(cell);
+      }
+      root.appendChild(grid);
+    },
+
+    // 14. 3x3 Magic Sum Matrix + Numpad & Keyboard (100% Solvable: derived from valid 3x3 matrix)
+    (root) => {
+      // Base valid 3x3 digits (1..9 shuffled)
+      const sol = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+      for (let i = sol.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [sol[i], sol[j]] = [sol[j], sol[i]];
+      }
+
+      const rowTargets = [
+        sol[0] + sol[1] + sol[2],
+        sol[3] + sol[4] + sol[5],
+        sol[6] + sol[7] + sol[8]
+      ];
+      const colTargets = [
+        sol[0] + sol[3] + sol[6],
+        sol[1] + sol[4] + sol[7],
+        sol[2] + sol[5] + sol[8]
+      ];
+
+      // Reveal 4 anchor cells, leave 5 editable
+      const fixedMask = [true, false, false, false, true, false, false, true, true];
+      const values = sol.map((v, i) => (fixedMask[i] ? v : 0));
+      let selected = values.findIndex(v => v === 0);
+
+      const wrap = document.createElement('div');
+      wrap.className = 'l14-wrap';
+
+      const matrix = document.createElement('div');
+      matrix.className = 'l14-matrix';
+
+      const cellEls = [];
+      const rowTgtEls = [];
+      const colTgtEls = [];
+
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const idx = r * 3 + c;
+          const btn = document.createElement('button');
+          btn.className = 'l14-cell' + (fixedMask[idx] ? ' fixed' : '');
+          if (!fixedMask[idx]) {
+            btn.onclick = () => {
+              selected = idx;
+              beep(400, 0.04);
+              renderMatrix();
+            };
+          }
+          matrix.appendChild(btn);
+          cellEls[idx] = btn;
+        }
+        const rt = document.createElement('div');
+        rt.className = 'l14-target';
+        rt.textContent = rowTargets[r];
+        matrix.appendChild(rt);
+        rowTgtEls.push(rt);
+      }
+
+      for (let c = 0; c < 3; c++) {
+        const ct = document.createElement('div');
+        ct.className = 'l14-target';
+        ct.textContent = colTargets[c];
+        matrix.appendChild(ct);
+        colTgtEls.push(ct);
+      }
+      const corner = document.createElement('div');
+      matrix.appendChild(corner);
+
+      function renderMatrix() {
+        cellEls.forEach((el, idx) => {
+          el.textContent = values[idx] === 0 ? '' : values[idx];
+          el.classList.toggle('selected', idx === selected);
+        });
+
+        let allOk = true;
+        for (let r = 0; r < 3; r++) {
+          const s = values[r * 3] + values[r * 3 + 1] + values[r * 3 + 2];
+          const full = values[r * 3] > 0 && values[r * 3 + 1] > 0 && values[r * 3 + 2] > 0;
+          const ok = full && s === rowTargets[r];
+          rowTgtEls[r].classList.toggle('ok', ok);
+          if (!ok) allOk = false;
+        }
+        for (let c = 0; c < 3; c++) {
+          const s = values[c] + values[c + 3] + values[c + 6];
+          const full = values[c] > 0 && values[c + 3] > 0 && values[c + 6] > 0;
+          const ok = full && s === colTargets[c];
+          colTgtEls[c].classList.toggle('ok', ok);
+          if (!ok) allOk = false;
+        }
+        if (allOk) completeLevel();
+      }
+
+      function nextEditable() {
+        for (let step = 1; step <= 9; step++) {
+          const cand = (selected + step) % 9;
+          if (!fixedMask[cand]) {
+            selected = cand;
+            break;
+          }
+        }
+      }
+
+      const numpad = createNumpad({
+        onDigit: (d) => {
+          if (d === 0 || selected === -1 || fixedMask[selected]) return;
+          values[selected] = d;
+          beep(440 + d * 25, 0.05);
+          nextEditable();
+          renderMatrix();
+        },
+        onBackspace: () => {
+          if (selected !== -1 && !fixedMask[selected]) {
+            values[selected] = 0;
+            beep(320, 0.04);
+            renderMatrix();
+          }
+        },
+        onClear: () => {
+          values.forEach((_, i) => { if (!fixedMask[i]) values[i] = 0; });
+          beep(300, 0.04);
+          renderMatrix();
+        },
+        onEnter: () => {
+          renderMatrix();
+          flashError();
+        }
+      });
+
+      setKeyHandler(numpad.handleKey);
+      wrap.append(matrix, numpad.element);
+      root.appendChild(wrap);
+      renderMatrix();
+    },
+
+    // 15. 3-Phase Omega Core Boss (Narrow Timing -> 4x4 Symmetry -> 5-Bit Hex-to-Dec Numpad)
+    (root) => {
+      let phase = 0;
+      const wrap = document.createElement('div');
+      wrap.className = 'l15-wrap';
+
+      const stepsRow = document.createElement('div');
+      stepsRow.className = 'l15-steps';
+      const stepEls = [0, 1, 2].map(() => {
+        const s = document.createElement('div');
+        s.className = 'l15-step';
+        stepsRow.appendChild(s);
+        return s;
+      });
+
+      const content = document.createElement('div');
+      content.style.display = 'flex';
+      content.style.flexDirection = 'column';
+      content.style.alignItems = 'center';
+      content.style.gap = '10px';
+      content.style.width = '100%';
+
+      function renderPhase() {
+        if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+        setKeyHandler(null);
+
+        stepEls.forEach((el, i) => {
+          el.className = 'l15-step' + (i < phase ? ' done' : i === phase ? ' active' : '');
+        });
+        content.innerHTML = '';
+
+        if (phase === 0) {
+          // Phase 1: High-precision Timing Lock
+          const track = document.createElement('div');
+          track.className = 'l15-track';
+          const zone = document.createElement('div');
+          zone.className = 'l15-zone';
+          zone.style.left = '44%';
+          zone.style.width = '12%';
+          const cursor = document.createElement('div');
+          cursor.className = 'l15-cursor';
+          track.append(zone, cursor);
+
+          let pos = 0, dir = 1, raf;
+          function tick() {
+            pos += dir * 1.75;
+            if (pos >= 98) { pos = 98; dir = -1; }
+            if (pos <= 0) { pos = 0; dir = 1; }
+            cursor.style.left = `${pos}%`;
+            raf = requestAnimationFrame(tick);
+          }
+          raf = requestAnimationFrame(tick);
+          activeCleanup = () => cancelAnimationFrame(raf);
+
+          function capture() {
+            if (pos >= 43 && pos <= 56) {
+              beep(580, 0.08);
+              phase = 1;
+              renderPhase();
+            } else {
+              flashError();
+            }
+          }
+
+          const btn = document.createElement('button');
+          btn.className = 'btn-primary';
+          btn.textContent = '[CAPTURE]';
+          btn.onclick = capture;
+
+          setKeyHandler((e) => {
+            if (e.code === 'Space' || e.key === 'Enter') {
+              e.preventDefault();
+              capture();
+            }
+          });
+
+          content.append(track, btn);
+        } else if (phase === 1) {
+          // Phase 2: 4x4 Horizontal Mirror Symmetry
+          const grid = [
+            1, 0, 1, 0,
+            0, 1, 0, 0,
+            1, 1, 0, 1,
+            0, 0, 1, 1
+          ];
+          const box = document.createElement('div');
+          box.className = 'l15-sym-grid';
+          grid.forEach((v, i) => {
+            const c = document.createElement('button');
+            c.className = 'l15-scell' + (v ? ' on' : '');
+            c.onclick = () => {
+              grid[i] ^= 1;
+              c.classList.toggle('on', grid[i] === 1);
+              beep(480, 0.05);
+              let sym = true;
+              for (let r = 0; r < 4; r++) {
+                if (grid[r * 4] !== grid[r * 4 + 3] || grid[r * 4 + 1] !== grid[r * 4 + 2]) {
+                  sym = false;
+                }
+              }
+              if (sym) {
+                phase = 2;
+                renderPhase();
+              }
+            };
+            box.appendChild(c);
+          });
+          content.appendChild(box);
+        } else if (phase === 2) {
+          // Phase 3: Hex-to-Decimal Lock (0x1A .. 0x1F -> 26..31) via Numpad & Keyboard
+          const targetNum = 26 + Math.floor(Math.random() * 6);
+          let decInput = '';
+
+          const headerRow = document.createElement('div');
+          headerRow.style.display = 'flex';
+          headerRow.style.alignItems = 'center';
+          headerRow.style.gap = '14px';
+
+          const hexLbl = document.createElement('div');
+          hexLbl.style.fontSize = '22px';
+          hexLbl.style.fontWeight = '800';
+          hexLbl.style.color = '#38bdf8';
+          hexLbl.textContent = `0x${targetNum.toString(16).toUpperCase()}`;
+
+          const disp = document.createElement('div');
+          disp.className = 'l15-dec-display';
+          disp.textContent = '__';
+
+          headerRow.append(hexLbl, disp);
+
+          function updateDisp() {
+            disp.textContent = decInput.length > 0 ? decInput.padEnd(2, '_') : '__';
+          }
+
+          function checkDec() {
+            if (parseInt(decInput, 10) === targetNum) {
+              completeLevel();
+            } else {
+              flashError();
+              decInput = '';
+              updateDisp();
+            }
+          }
+
+          const numpad = createNumpad({
+            onDigit: (d) => {
+              if (decInput.length >= 2) return;
+              decInput += String(d);
+              beep(460 + d * 28, 0.05);
+              updateDisp();
+            },
+            onBackspace: () => {
+              decInput = decInput.slice(0, -1);
+              beep(320, 0.04);
+              updateDisp();
+            },
+            onClear: () => {
+              decInput = '';
+              beep(300, 0.04);
+              updateDisp();
+            },
+            onEnter: checkDec
+          });
+
+          setKeyHandler(numpad.handleKey);
+          content.append(headerRow, numpad.element);
+        }
+      }
+
+      wrap.append(stepsRow, content);
+      root.appendChild(wrap);
+      renderPhase();
+    }
+  ];
+
+  loadLevel(0);
+})();
+</script>
+</body>
+</html>
