@@ -141,6 +141,27 @@
     border-color: var(--primary);
   }
 
+  .btn-skip {
+    background: var(--orange-soft);
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    color: var(--orange);
+  }
+
+  .btn-skip:hover:not(:disabled) {
+    background: var(--orange);
+    color: #000;
+    border-color: var(--orange);
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+  }
+
+  .btn-skip:disabled {
+    background: #0b101b;
+    border-color: #1c2536;
+    color: #3a4861;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
   .level-nav {
     display: grid;
     grid-template-columns: repeat(15, 1fr);
@@ -686,6 +707,7 @@
         <span class="brand-tag">HARDCORE</span>
       </div>
       <div class="controls">
+        <button class="btn-icon btn-skip" id="btnSkip">SKIP [1/1]</button>
         <button class="btn-icon" id="btnReset">[RST]</button>
       </div>
     </div>
@@ -706,6 +728,7 @@
   const TOTAL_LEVELS = 15;
   let currentLevel = 0;
   let maxUnlocked = 0; // Strict sequential lock: cannot skip ahead
+  let skipTokens = 1; // One-time level bypass token
   let solved = new Array(TOTAL_LEVELS).fill(false);
   let activeCleanup = null;
   let activeKeyHandler = null;
@@ -715,6 +738,7 @@
   const stageNum = document.getElementById('stageNum');
   const stageStatus = document.getElementById('stageStatus');
   const stageBody = document.getElementById('stageBody');
+  const btnSkip = document.getElementById('btnSkip');
   const btnReset = document.getElementById('btnReset');
 
   // Web Audio API Synthesizer
@@ -844,6 +868,12 @@
       };
       levelNav.appendChild(btn);
     }
+    updateSkipButton();
+  }
+
+  function updateSkipButton() {
+    btnSkip.textContent = `SKIP [${skipTokens}/1]`;
+    btnSkip.disabled = skipTokens <= 0 || solved[currentLevel];
   }
 
   function completeLevel() {
@@ -881,9 +911,21 @@
     document.getElementById('restartAll').onclick = () => {
       solved.fill(false);
       maxUnlocked = 0;
+      skipTokens = 1;
       loadLevel(0);
     };
   }
+
+  btnSkip.onclick = () => {
+    if (skipTokens <= 0 || solved[currentLevel]) {
+      flashError();
+      return;
+    }
+    skipTokens = 0;
+    beep(680, 0.08, 'triangle', 0.07);
+    setTimeout(() => beep(880, 0.14, 'triangle', 0.07), 85);
+    completeLevel();
+  };
 
   btnReset.onclick = () => {
     beep(300, 0.06);
